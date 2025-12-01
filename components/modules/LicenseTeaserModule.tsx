@@ -1,0 +1,142 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { motion, useInView } from "framer-motion";
+
+interface LicenseClass {
+  _id: string;
+  _type: string;
+  title: string;
+  slug: string;
+  shortDescription?: string;
+  icon?: string;
+  priceFrom?: number;
+}
+
+interface LicenseTeaserModuleProps {
+  _key: string;
+  headline?: string;
+  description?: string;
+  classes?: LicenseClass[];
+}
+
+/**
+ * LicenseTeaserModule
+ *
+ * Displays a grid of license class teasers with links to individual pages.
+ * Features staggered fade-in animations on scroll.
+ */
+export function LicenseTeaserModule({
+  headline,
+  description,
+  classes = [],
+}: LicenseTeaserModuleProps) {
+  const ref = React.useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  if (classes.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="w-full py-16 md:py-24 bg-white">
+      <div className="container mx-auto px-4 md:px-6">
+        {/* Section Header */}
+        <div className="text-center mb-12 md:mb-16">
+          {headline && (
+            <h2 className="text-3xl md:text-5xl font-bold text-rookie-dark mb-4">
+              {headline}
+            </h2>
+          )}
+          {description && (
+            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+              {description}
+            </p>
+          )}
+        </div>
+
+        {/* License Class Grid */}
+        <div
+          ref={ref}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+        >
+          {classes.map((licenseClass, index) => (
+            <motion.div
+              key={licenseClass._id}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.1,
+                ease: "easeOut",
+              }}
+            >
+              <Link
+                href={`/fuehrerschein/${licenseClass.slug}`}
+                className="block group h-full"
+              >
+                <div className="h-full bg-gray-50 rounded-xl p-6 border-2 border-transparent hover:border-rookie-blue transition-all duration-300 hover:shadow-xl">
+                  {/* Icon */}
+                  {licenseClass.icon && (
+                    <div className="text-4xl mb-4 transition-transform duration-300 group-hover:scale-110">
+                      {licenseClass.icon}
+                    </div>
+                  )}
+
+                  {/* Title */}
+                  <h3 className="text-2xl font-bold text-rookie-dark mb-3 group-hover:text-rookie-blue transition-colors duration-300">
+                    {licenseClass.title}
+                  </h3>
+
+                  {/* Description */}
+                  {licenseClass.shortDescription && (
+                    <p className="text-gray-600 mb-4 leading-relaxed">
+                      {licenseClass.shortDescription}
+                    </p>
+                  )}
+
+                  {/* Price */}
+                  {licenseClass.priceFrom && (
+                    <div className="text-rookie-blue font-semibold text-lg mb-4">
+                      ab {licenseClass.priceFrom.toLocaleString("de-DE")} €
+                    </div>
+                  )}
+
+                  {/* Arrow indicator */}
+                  <div className="inline-flex items-center gap-2 text-rookie-blue font-medium transition-transform duration-300 group-hover:translate-x-2">
+                    <span>Mehr erfahren</span>
+                    <svg
+                      className="w-4 h-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Accessibility: reduced motion support */}
+      <style jsx>{`
+        @media (prefers-reduced-motion: reduce) {
+          * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+      `}</style>
+    </section>
+  );
+}
