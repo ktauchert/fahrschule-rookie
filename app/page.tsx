@@ -48,6 +48,7 @@ export default async function Home() {
       ]);
 
     pageData = pageResult;
+    console.log("Fetched landing page data:", pageData);
     licenseClasses = licenseClassesResult;
     locations = locationsResult;
 
@@ -67,26 +68,27 @@ export default async function Home() {
   const displayLocations =
     locations && locations.length > 0 ? locations : mockLocations;
 
-  // If we have complete Sanity page data with modules, use ModuleRenderer
-  if (pageData?.modules && pageData.modules.length > 0) {
-    return (
-      <main>
-        <ModuleRenderer modules={pageData.modules} />
-      </main>
-    );
-  }
+  console.log("Displaying license classes:", displayLicenseClasses);
+  console.log("Displaying locations:", displayLocations);
 
-  // Otherwise, render landing page with fetched or mock data
+  // Extract module data from Sanity if available
+  const heroModule = pageData?.modules?.find((m: any) => m._type === "HeroCtaModule");
+  const licenseTeaserModule = pageData?.modules?.find((m: any) => m._type === "LicenseTeaserModule");
+  const promoBoxModule = pageData?.modules?.find((m: any) => m._type === "PromoBoxModule");
+  const locationsModule = pageData?.modules?.find((m: any) => m._type === "LocationsModule");
+
+  // Render landing page with fixed structure, using Sanity data where available
   return (
     <main>
-      {/* Hero Section - use Sanity data if available */}
-      {heroData ? (
+      {/* Hero Section - use Sanity module if available */}
+      {heroModule ? (
         <HeroCtaModule
-          _key={heroData._key || "hero"}
-          headline={heroData.headline}
-          subheadline={heroData.subheadline}
-          ctaText={heroData.ctaText}
-          ctaLink={heroData.ctaLink}
+          _key={heroModule._key || "hero"}
+          headline={heroModule.headline}
+          subheadline={heroModule.subheadline}
+          ctaText={heroModule.ctaText}
+          ctaLink={heroModule.ctaLink}
+          backgroundImage={heroModule.backgroundImage}
         />
       ) : (
         <HeroCtaModule
@@ -97,13 +99,14 @@ export default async function Home() {
           ctaLink="/anmeldung"
         />
       )}
-
-      {/* License Classes - use fetched data (Sanity or mock) */}
+      {/* License Classes - use Sanity module if available, otherwise use fetched data */}
       <LicenseTeaserModule
-        _key="licenses"
-        headline="Unsere Führerscheinklassen"
-        description="Wähle die passende Klasse für dich – von PKW über Motorrad bis zum Anhänger."
-        classes={displayLicenseClasses}
+        _key={licenseTeaserModule?._key || "licenses"}
+        headline={licenseTeaserModule?.headline || "Unsere Führerscheinklassen"}
+        description={licenseTeaserModule?.description || "Wähle die passende Klasse für dich – von PKW über Motorrad bis zum Anhänger."}
+        classes={licenseTeaserModule?.classes && licenseTeaserModule.classes.length > 0 
+          ? licenseTeaserModule.classes 
+          : displayLicenseClasses}
       />
 
       {/* CTA Section */}
@@ -146,26 +149,40 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Promo Box */}
+      {/* Promo Box - use Sanity module if available */}
       <section className="w-full py-16 md:py-24 bg-white">
         <div className="container mx-auto px-4 md:px-6">
-          <PromoBoxModule
-            _key="promo"
-            headline="🔥 Intensivkurs Special"
-            description="Führerschein in nur 3 Wochen! Perfekt für Schüler, Studenten und Berufstätige. Starte jetzt durch mit unserem Express-Programm."
-            ctaText="Mehr zum Intensivkurs"
-            targetPage={mockPromoPage}
-            accentColor="rookie-orange"
-          />
+          {promoBoxModule ? (
+            <PromoBoxModule
+              _key={promoBoxModule._key}
+              headline={promoBoxModule.headline}
+              description={promoBoxModule.description}
+              ctaText={promoBoxModule.ctaText}
+              targetPage={promoBoxModule.targetPage}
+              accentColor={promoBoxModule.accentColor}
+              image={promoBoxModule.image}
+            />
+          ) : (
+            <PromoBoxModule
+              _key="promo"
+              headline="🔥 Intensivkurs Special"
+              description="Führerschein in nur 3 Wochen! Perfekt für Schüler, Studenten und Berufstätige. Starte jetzt durch mit unserem Express-Programm."
+              ctaText="Mehr zum Intensivkurs"
+              targetPage={mockPromoPage}
+              accentColor="rookie-orange"
+            />
+          )}
         </div>
       </section>
 
-      {/* Locations - use fetched data (Sanity or mock) */}
+      {/* Locations - use Sanity module if available, otherwise use fetched data */}
       <LocationsModule
-        _key="locations"
-        headline="Unsere Standorte in Berlin"
-        description="Besuche uns in Zehlendorf, Steglitz oder Lichterfelde – immer in deiner Nähe!"
-        locations={displayLocations}
+        _key={locationsModule?._key || "locations"}
+        headline={locationsModule?.headline || "Unsere Standorte in Berlin"}
+        description={locationsModule?.description || "Besuche uns in Zehlendorf, Steglitz oder Lichterfelde – immer in deiner Nähe!"}
+        locations={locationsModule?.locations && locationsModule.locations.length > 0 
+          ? locationsModule.locations 
+          : displayLocations}
       />
 
       {/* Features Section */}

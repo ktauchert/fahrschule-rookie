@@ -7,6 +7,7 @@ import { page } from "../schemas/page";
 import { licenseClass } from "../schemas/licenseClass";
 import { promoPage } from "../schemas/promoPage";
 import { location } from "../schemas/location";
+import legalPage from "../schemas/legalPage";
 
 // Module types
 import { heroCtaModule } from "../schemas/heroCtaModule";
@@ -25,6 +26,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     licenseClass,
     promoPage,
     location,
+    legalPage,
 
     // Module types (objects)
     heroCtaModule,

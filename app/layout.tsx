@@ -31,34 +31,54 @@ const poppins = Poppins({
   display: "swap",
 });
 
-export async function generateMetadata() {
+export async function generateMetadata(): Promise<Metadata> {
   const metadata = (await fetchMetadata(
     {},
     { next: { tags: ["site-metadata"], revalidate: 10 } }
   )) as SiteMetadata;
 
+  const title =
+    metadata?.title ||
+    "Fahrschule Rookie Berlin | Express Führerschein in Zehlendorf & Steglitz";
+  const description =
+    metadata?.description ||
+    "Dein Führerschein in 3 Wochen! Express-Ausbildung & Ferienfahrschule in Berlin Zehlendorf, Lichterfelde & Steglitz. Jetzt anmelden für Auto & Motorrad.";
+  const siteName = metadata?.siteName || "Fahrschule Rookie";
+  const canonicalUrl = metadata?.canonicalUrl || "https://fahrschule-rookie.de";
+
   return {
-    title:
-      metadata?.title ||
-      "Fahrschule Rookie Berlin | Express Führerschein in Zehlendorf & Steglitz",
-    description:
-      metadata?.description ||
-      "Dein Führerschein in 3 Wochen! Express-Ausbildung & Ferienfahrschule in Berlin Zehlendorf, Lichterfelde & Steglitz. Jetzt anmelden für Auto & Motorrad.",
+    title: {
+      default: title,
+      template: `%s | ${siteName}`, // Erlaubt Unterseiten wie "Kontakt | Fahrschule Rookie..."
+    },
+    description: description,
+    keywords: metadata?.keywords,
     robots: metadata?.robots || "index, follow",
     openGraph: {
+      title: title,
+      description: description,
+      locale: "de_DE",
+      type: "website",
+      siteName: siteName,
       images: metadata?.ogImage?.asset?.url
-        ? [{ url: metadata.ogImage.asset.url }]
+        ? [
+            {
+              url: metadata.ogImage.asset.url,
+              width: metadata.ogImage.asset.metadata?.dimensions?.width || 1200,
+              height:
+                metadata.ogImage.asset.metadata?.dimensions?.height || 630,
+              alt: metadata.ogImage.alt || title,
+            },
+          ]
         : [],
     },
     icons: {
       apple: metadata?.appleTouchIcon?.asset?.url || undefined,
     },
-    social:
-      metadata?.social?.map((link: { platform: string; url: string }) => ({
-        platform: link.platform,
-        url: link.url,
-      })) || [],
-    keywords: metadata?.keywords || [],
+    // Wichtig für lokale Suche:
+    alternates: {
+      canonical: canonicalUrl,
+    },
   };
 }
 

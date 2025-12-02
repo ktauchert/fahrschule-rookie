@@ -99,6 +99,40 @@ type ModuleType =
 
 interface ModuleRendererProps {
   modules: ModuleType[];
+  locations?: Array<{
+    _id: string;
+    name: string;
+    slug: string;
+    address: {
+      street: string;
+      postal: string;
+      city: string;
+    };
+    contact?: {
+      phone?: string;
+      whatsapp?: string;
+      email?: string;
+    };
+    openingHours?: Array<{
+      days: string;
+      hours: string;
+    }>;
+    image?: {
+      asset?: { _ref: string; _type: string };
+      alt?: string;
+    };
+    description?: string;
+    googleMapsUrl?: string;
+  }>;
+  licenseClasses?: Array<{
+    _id: string;
+    _type: string;
+    title: string;
+    slug: string;
+    shortDescription?: string;
+    icon?: string;
+    priceFrom?: number;
+  }>;
 }
 
 /**
@@ -106,8 +140,15 @@ interface ModuleRendererProps {
  *
  * Dynamically maps and renders modules from Sanity Page Builder.
  * Each module type is matched to its corresponding React component.
+ *
+ * Optional props locations and licenseClasses are passed down to modules
+ * that don't have their own data, allowing centralized data fetching.
  */
-export function ModuleRenderer({ modules }: ModuleRendererProps) {
+export function ModuleRenderer({
+  modules,
+  locations,
+  licenseClasses,
+}: ModuleRendererProps) {
   if (!modules || modules.length === 0) {
     return null;
   }
@@ -120,13 +161,35 @@ export function ModuleRenderer({ modules }: ModuleRendererProps) {
             return <HeroCtaModule key={module._key} {...module} />;
 
           case "LicenseTeaserModule":
-            return <LicenseTeaserModule key={module._key} {...module} />;
+            // Use module's own classes if available, otherwise use passed licenseClasses
+            return (
+              <LicenseTeaserModule
+                key={module._key}
+                {...module}
+                classes={
+                  module.classes && module.classes.length > 0
+                    ? module.classes
+                    : licenseClasses
+                }
+              />
+            );
 
           case "PromoBoxModule":
             return <PromoBoxModule key={module._key} {...module} />;
 
           case "LocationsModule":
-            return <LocationsModule key={module._key} {...module} />;
+            // Use module's own locations if available, otherwise use passed locations
+            return (
+              <LocationsModule
+                key={module._key}
+                {...module}
+                locations={
+                  module.locations && module.locations.length > 0
+                    ? module.locations
+                    : locations
+                }
+              />
+            );
 
           default:
             console.warn(`Unknown module type: ${(module as any)._type}`);

@@ -78,7 +78,7 @@ export function HeroCtaModule({
 
           {/* CTA Button */}
           <Link
-            href={ctaLink}
+            href="/anmeldung"
             className="inline-flex items-center gap-3 bg-rookie-blue hover:bg-rookie-orange text-white font-semibold text-lg px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
           >
             {ctaText}

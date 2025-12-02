@@ -9,11 +9,28 @@ export const siteMetadata = defineType({
       name: "title",
       title: "Title",
       type: "string",
+      validation: (Rule) => Rule.required(),
+    },
+    {
+      name: "siteName",
+      title: "Site Name",
+      type: "string",
+      description: "Name der Website (z.B. 'Fahrschule Rookie')",
+      validation: (Rule) => Rule.required(),
+    },
+    {
+      name: "canonicalUrl",
+      title: "Canonical URL",
+      type: "url",
+      description:
+        "Haupt-URL der Website (z.B. 'https://fahrschule-rookie.de')",
+      validation: (Rule) => Rule.required(),
     },
     {
       name: "description",
       title: "Description",
       type: "text",
+      validation: (Rule) => Rule.required().max(160),
     },
     {
       name: "keywords",
@@ -35,9 +52,19 @@ export const siteMetadata = defineType({
       name: "ogImage",
       title: "Open Graph Image",
       type: "image",
+      description:
+        "Empfohlen: 1200x630px für optimale Social Media Darstellung",
       options: {
         hotspot: true,
       },
+      fields: [
+        {
+          name: "alt",
+          title: "Alt Text",
+          type: "string",
+          description: "Beschreibung des Bildes für Barrierefreiheit",
+        },
+      ],
     },
     {
       name: "appleTouchIcon",

@@ -5,13 +5,22 @@ import { makeFetcher } from "../lib/queryClient";
 export const metadataQuery = groq`
   *[_type == "siteMetadata"][0] {
     title,
+    siteName,
+    canonicalUrl,
     description,
     keywords,
     robots,
     ogImage {
       asset -> {
-        url
-      }
+        url,
+        metadata {
+          dimensions {
+            width,
+            height
+          }
+        }
+      },
+      alt
     },
     appleTouchIcon {
       asset -> {
