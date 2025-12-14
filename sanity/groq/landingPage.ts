@@ -2,8 +2,7 @@
  * GROQ Query: Landing Page
  *
  * Fetches a page document with deeply resolved module references.
- * Resolves slugs and titles for licenseClass and promoPage documents
- * referenced within modules.
+ * Resolves slugs and titles for promoPage documents referenced within modules.
  */
 
 export const GET_LANDING_PAGE_QUERY = `
@@ -29,22 +28,6 @@ export const GET_LANDING_PAGE_QUERY = `
           hotspot,
           crop
         }
-      },
-      
-      // LicenseTeaserModule fields with deep resolution
-      _type == "LicenseTeaserModule" => {
-        headline,
-        description,
-        classes[]-> {
-          _id,
-          _type,
-          title,
-          "slug": slug.current,
-          position,
-          shortDescription,
-          icon,
-          priceFrom
-        } | order(position asc)
       },
       
       // PromoBoxModule fields with deep resolution
@@ -87,7 +70,65 @@ export const GET_LANDING_PAGE_QUERY = `
           },
           description,
           googleMapsUrl
-        } | order(position asc)
+        } | order(position asc),
+        showPickupPoints,
+        pickupPointsHeadline,
+        pickupPoints[] {
+          name,
+          locations[] {
+            point,
+            address
+          },
+          availableFrom
+        }
+      },
+      
+      // UspFeaturesModule fields
+      _type == "UspFeaturesModule" => {
+        headline,
+        subheadline,
+        features[] {
+          icon,
+          title,
+          description
+        },
+        backgroundColor
+      },
+      
+      // ValuesModule fields with image resolution
+      _type == "ValuesModule" => {
+        headline,
+        leadText,
+        image {
+          asset->,
+          alt,
+          hotspot,
+          crop
+        },
+        imagePosition,
+        values[] {
+          title,
+          description
+        },
+        ctaButton {
+          text,
+          link
+        }
+      },
+      
+      // ContactQuickInfoModule fields
+      _type == "ContactQuickInfoModule" => {
+        headline,
+        subheadline,
+        contactMethods[] {
+          type,
+          label,
+          value,
+          additionalInfo,
+          buttonText
+        },
+        backgroundColor,
+        showOnlineBookingHighlight
       }
     }
   }

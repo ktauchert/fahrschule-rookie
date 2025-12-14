@@ -17,19 +17,22 @@ interface CookieBannerProps {
 }
 
 export function CookieBanner({ settings }: CookieBannerProps) {
-  const [isVisible, setIsVisible] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const [preferences, setPreferences] = useState<CookiePreferences>({
     necessary: true,
     analytics: false,
   });
 
+  // Sync with external system (localStorage) on mount
   useEffect(() => {
     const status = getConsentStatus();
-    if (status === "pending") {
-      setIsVisible(true);
-    }
-    setPreferences(getCookiePreferences());
+    const currentPreferences = getCookiePreferences();
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIsVisible(status === "pending");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPreferences(currentPreferences);
   }, []);
 
   const handleAcceptAll = () => {

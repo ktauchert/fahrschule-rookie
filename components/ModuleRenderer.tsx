@@ -1,10 +1,12 @@
 "use client";
 
-import React from "react";
 import { HeroCtaModule } from "./modules/HeroCtaModule";
 import { LicenseTeaserModule } from "./modules/LicenseTeaserModule";
+import { UspFeaturesModule } from "./modules/UspFeaturesModule";
+import { ValuesModule } from "./modules/ValuesModule";
 import { PromoBoxModule } from "./modules/PromoBoxModule";
 import { LocationsModule } from "./modules/LocationsModule";
+import { ContactQuickInfoModule } from "./modules/ContactQuickInfoModule";
 
 // Module type definitions
 type BaseModule = {
@@ -21,24 +23,25 @@ type HeroCtaModuleType = BaseModule & {
   backgroundImage?: {
     asset?: { _ref: string; _type: string };
     alt?: string;
-    hotspot?: any;
-    crop?: any;
+    hotspot?: unknown;
+    crop?: unknown;
   };
 };
 
 type LicenseTeaserModuleType = BaseModule & {
   _type: "LicenseTeaserModule";
-  headline?: string;
+  headline: string;
   description?: string;
-  classes?: Array<{
+  showAllClasses?: boolean;
+  selectedClasses?: Array<{
     _id: string;
     _type: string;
     title: string;
     slug: string;
     shortDescription?: string;
     icon?: string;
-    priceFrom?: number;
   }>;
+  showViewAllButton?: boolean;
 };
 
 type PromoBoxModuleType = BaseModule & {
@@ -56,8 +59,8 @@ type PromoBoxModuleType = BaseModule & {
   image?: {
     asset?: { _ref: string; _type: string };
     alt?: string;
-    hotspot?: any;
-    crop?: any;
+    hotspot?: unknown;
+    crop?: unknown;
   };
 };
 
@@ -91,14 +94,75 @@ type LocationsModuleType = BaseModule & {
   }>;
 };
 
+type UspFeaturesModuleType = BaseModule & {
+  _type: "UspFeaturesModule";
+  headline: string;
+  subheadline?: string;
+  features: Array<{
+    icon: string;
+    title: string;
+    description: string;
+  }>;
+  backgroundColor?: "white" | "gray" | "blue-light";
+};
+
+type ValuesModuleType = BaseModule & {
+  _type: "ValuesModule";
+  headline: string;
+  leadText?: string;
+  image?: {
+    _type: "image";
+    asset: { _ref: string; _type: string };
+    alt: string;
+    hotspot?: unknown;
+    crop?: unknown;
+  };
+  imagePosition?: "left" | "right";
+  values: Array<{
+    title: string;
+    description: string;
+  }>;
+  ctaButton?: {
+    text: string;
+    link: string;
+  };
+};
+
+type ContactQuickInfoModuleType = BaseModule & {
+  _type: "ContactQuickInfoModule";
+  headline: string;
+  subheadline?: string;
+  contactMethods: Array<{
+    type: "phone" | "whatsapp" | "online" | "email";
+    label: string;
+    value: string;
+    additionalInfo?: string;
+    buttonText?: string;
+  }>;
+  backgroundColor?: "blue" | "orange" | "dark";
+  showOnlineBookingHighlight?: boolean;
+};
+
 type ModuleType =
   | HeroCtaModuleType
   | LicenseTeaserModuleType
   | PromoBoxModuleType
-  | LocationsModuleType;
-
+  | LocationsModuleType
+  | UspFeaturesModuleType
+  | ValuesModuleType
+  | ContactQuickInfoModuleType;
 interface ModuleRendererProps {
   modules: ModuleType[];
+  licenseClasses?: Array<{
+    _id: string;
+    _type: string;
+    title: string;
+    slug: string;
+    shortDescription?: string;
+    icon?: string;
+    availableAsExpress?: boolean;
+    priceFrom?: number;
+  }>;
   locations?: Array<{
     _id: string;
     name: string;
@@ -124,15 +188,6 @@ interface ModuleRendererProps {
     description?: string;
     googleMapsUrl?: string;
   }>;
-  licenseClasses?: Array<{
-    _id: string;
-    _type: string;
-    title: string;
-    slug: string;
-    shortDescription?: string;
-    icon?: string;
-    priceFrom?: number;
-  }>;
 }
 
 /**
@@ -141,13 +196,13 @@ interface ModuleRendererProps {
  * Dynamically maps and renders modules from Sanity Page Builder.
  * Each module type is matched to its corresponding React component.
  *
- * Optional props locations and licenseClasses are passed down to modules
- * that don't have their own data, allowing centralized data fetching.
+ * Optional prop locations is passed down to LocationsModule
+ * when it doesn't have its own data, allowing centralized data fetching.
  */
 export function ModuleRenderer({
   modules,
-  locations,
   licenseClasses,
+  locations,
 }: ModuleRendererProps) {
   if (!modules || modules.length === 0) {
     return null;
@@ -161,18 +216,26 @@ export function ModuleRenderer({
             return <HeroCtaModule key={module._key} {...module} />;
 
           case "LicenseTeaserModule":
-            // Use module's own classes if available, otherwise use passed licenseClasses
             return (
               <LicenseTeaserModule
                 key={module._key}
-                {...module}
+                _key={module._key}
+                headline={module.headline}
+                description={module.description}
                 classes={
-                  module.classes && module.classes.length > 0
-                    ? module.classes
-                    : licenseClasses
+                  module.showAllClasses
+                    ? licenseClasses
+                    : module.selectedClasses
                 }
+                showViewAllButton={module.showViewAllButton}
               />
             );
+
+          case "UspFeaturesModule":
+            return <UspFeaturesModule key={module._key} {...module} />;
+
+          case "ValuesModule":
+            return <ValuesModule key={module._key} {...module} />;
 
           case "PromoBoxModule":
             return <PromoBoxModule key={module._key} {...module} />;
@@ -191,8 +254,13 @@ export function ModuleRenderer({
               />
             );
 
+          case "ContactQuickInfoModule":
+            return <ContactQuickInfoModule key={module._key} {...module} />;
+
           default:
-            console.warn(`Unknown module type: ${(module as any)._type}`);
+            console.warn(
+              `Unknown module type: ${(module as BaseModule)._type}`
+            );
             return null;
         }
       })}

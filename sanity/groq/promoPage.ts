@@ -29,21 +29,6 @@ export const GET_PROMO_PAGE_QUERY = `
         }
       },
       
-      // LicenseTeaserModule fields with deep resolution
-      _type == "LicenseTeaserModule" => {
-        headline,
-        description,
-        classes[]-> {
-          _id,
-          _type,
-          title,
-          "slug": slug.current,
-          shortDescription,
-          icon,
-          priceFrom
-        }
-      },
-      
       // PromoBoxModule fields with deep resolution
       _type == "PromoBoxModule" => {
         headline,

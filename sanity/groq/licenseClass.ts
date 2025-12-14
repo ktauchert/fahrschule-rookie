@@ -1,7 +1,7 @@
 /**
- * GROQ Query: License Class Detail
+ * GROQ Query: License Class Detail (Simplified)
  *
- * Fetches a single license class document by slug.
+ * Fetches a single license class document by slug with essential fields.
  */
 
 export const GET_LICENSE_CLASS_QUERY = `
@@ -10,9 +10,25 @@ export const GET_LICENSE_CLASS_QUERY = `
     _type,
     title,
     slug,
+    category,
     shortDescription,
     icon,
-    priceFrom,
-    seo
+    availableAsExpress,
+    showOnHomepage,
+    heroImage {
+      asset-> {
+        _id,
+        url
+      },
+      alt
+    },
+    minAge,
+    theoryLessons,
+    specialDrives,
+    description,
+    seo {
+      metaTitle,
+      metaDescription
+    }
   }
 `;

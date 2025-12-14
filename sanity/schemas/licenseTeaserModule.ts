@@ -1,54 +1,70 @@
-import { defineType, defineField } from "sanity";
+import { defineField, defineType } from "sanity";
 
 /**
- * LicenseTeaserModule Schema
- *
- * Grid display of license classes with references to licenseClass documents.
+ * License Teaser Module - Displays license classes in a grid
+ * References licenseClass documents and displays them as teasers
  */
 export const licenseTeaserModule = defineType({
   name: "LicenseTeaserModule",
-  title: "License Teaser Module",
+  title: "Führerscheinklassen Teaser Modul",
   type: "object",
   fields: [
     defineField({
       name: "headline",
-      title: "Headline",
+      title: "Überschrift",
       type: "string",
-      description: "Section headline",
-      validation: (Rule) => Rule.max(100),
+      description: "Hauptüberschrift für den Führerscheinklassen-Bereich",
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "description",
-      title: "Description",
+      title: "Beschreibung",
       type: "text",
-      description: "Supporting text below headline",
-      rows: 3,
-      validation: (Rule) => Rule.max(300),
+      rows: 2,
+      description: "Optionale Beschreibung unter der Überschrift",
     }),
     defineField({
-      name: "classes",
-      title: "License Classes",
+      name: "showAllClasses",
+      title: "Alle Klassen anzeigen",
+      type: "boolean",
+      description:
+        "Wenn aktiviert, werden alle Führerscheinklassen automatisch geladen. Wenn deaktiviert, können spezifische Klassen ausgewählt werden.",
+      initialValue: true,
+    }),
+    defineField({
+      name: "selectedClasses",
+      title: "Ausgewählte Klassen",
       type: "array",
-      description: "Select license classes to display",
+      description:
+        "Wähle spezifische Führerscheinklassen aus (nur wenn 'Alle Klassen anzeigen' deaktiviert ist)",
       of: [
         {
           type: "reference",
           to: [{ type: "licenseClass" }],
         },
       ],
-      validation: (Rule) => Rule.required().min(1).max(12),
+      hidden: ({ parent }) => parent?.showAllClasses === true,
+    }),
+    defineField({
+      name: "showViewAllButton",
+      title: "Alle anzeigen Button",
+      type: "boolean",
+      description: "Zeige einen Button zur Führerschein-Übersichtsseite",
+      initialValue: true,
     }),
   ],
   preview: {
     select: {
-      title: "headline",
-      classes: "classes",
+      headline: "headline",
+      showAllClasses: "showAllClasses",
+      selectedCount: "selectedClasses.length",
     },
-    prepare({ title, classes }) {
-      const classCount = classes?.length || 0;
+    prepare({ headline, showAllClasses, selectedCount }) {
       return {
-        title: title || "License Teaser",
-        subtitle: `${classCount} ${classCount === 1 ? "class" : "classes"}`,
+        title: headline || "Führerscheinklassen Teaser",
+        subtitle: showAllClasses
+          ? "Zeigt alle Klassen"
+          : `${selectedCount || 0} ausgewählte Klassen`,
       };
     },
   },

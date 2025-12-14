@@ -64,8 +64,11 @@ export const page = defineType({
       of: [
         { type: "HeroCtaModule" },
         { type: "LicenseTeaserModule" },
+        { type: "UspFeaturesModule" },
+        { type: "ValuesModule" },
         { type: "PromoBoxModule" },
         { type: "LocationsModule" },
+        { type: "ContactQuickInfoModule" },
       ],
     }),
   ],

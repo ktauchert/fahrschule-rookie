@@ -2,7 +2,7 @@ import { sanityClient } from "@/sanity/lib/client";
 import { GET_PROMO_PAGE_QUERY } from "@/sanity/groq/promoPage";
 import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
 import { ModuleRenderer } from "@/components/ModuleRenderer";
-import { notFound } from "next/navigation";
+import Link from "next/link";
 
 interface AktionenPageProps {
   params: Promise<{
@@ -73,8 +73,8 @@ export default async function AktionenPage({ params }: AktionenPageProps) {
               <div className="bg-rookie-orange/10 border-l-4 border-rookie-orange p-6 rounded-r-lg mb-8">
                 <p className="text-rookie-dark">
                   <strong>Hinweis:</strong> Diese Seite wird in Sanity CMS
-                  verwaltet. Erstelle Inhalte für die Aktion "{slug}" im Sanity
-                  Studio.
+                  verwaltet. Erstelle Inhalte für die Aktion &quot;{slug}&quot;
+                  im Sanity Studio.
                 </p>
               </div>
             )}
@@ -106,7 +106,7 @@ export default async function AktionenPage({ params }: AktionenPageProps) {
             </div>
 
             <h2 className="text-3xl font-bold font-display text-rookie-dark mb-6">
-              So funktioniert's
+              So funktioniert&apos;s
             </h2>
 
             <div className="space-y-6 mb-12">
@@ -159,7 +159,7 @@ export default async function AktionenPage({ params }: AktionenPageProps) {
                 Limitierte Plätze verfügbar – melde dich jetzt an!
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
+                <Link
                   href="/anmeldung"
                   className="inline-flex items-center justify-center gap-2 bg-rookie-orange hover:bg-white hover:text-rookie-dark text-white font-semibold px-8 py-4 rounded-full transition-all duration-300"
                 >
@@ -177,13 +177,13 @@ export default async function AktionenPage({ params }: AktionenPageProps) {
                       d="M13 7l5 5m0 0l-5 5m5-5H6"
                     />
                   </svg>
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/kontakt"
                   className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white hover:text-rookie-dark text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 border-2 border-white/30 hover:border-white"
                 >
                   Beratung gewünscht?
-                </a>
+                </Link>
               </div>
             </div>
           </div>

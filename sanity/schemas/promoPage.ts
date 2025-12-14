@@ -55,7 +55,6 @@ export const promoPage = defineType({
       description: "Build your promo page with modules",
       of: [
         { type: "HeroCtaModule" },
-        { type: "LicenseTeaserModule" },
         { type: "PromoBoxModule" },
         { type: "LocationsModule" },
       ],

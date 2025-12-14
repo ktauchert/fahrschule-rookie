@@ -21,8 +21,8 @@ interface PromoBoxModuleProps {
   image?: {
     asset?: { _ref: string; _type: string };
     alt?: string;
-    hotspot?: any;
-    crop?: any;
+    hotspot?: unknown;
+    crop?: unknown;
   };
 }
 

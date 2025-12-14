@@ -1,5 +1,5 @@
 /**
- * GROQ Query: All License Classes
+ * GROQ Query: All License Classes (Simplified)
  *
  * Fetches all license class documents ordered by position.
  */
@@ -11,8 +11,13 @@ export const GET_ALL_LICENSE_CLASSES_QUERY = `
     title,
     "slug": slug.current,
     position,
+    category,
     shortDescription,
     icon,
-    priceFrom
+    availableAsExpress,
+    showOnHomepage,
+    minAge,
+    theoryLessons,
+    specialDrives
   }
 `;

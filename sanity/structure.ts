@@ -5,6 +5,17 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title("Content")
     .items([
+      // Homepage Singleton (prominent at top)
+      S.listItem()
+        .title("🏠 Homepage")
+        .icon(() => "🏠")
+        .child(
+          S.document()
+            .schemaType("homePage")
+            .documentId("homePage")
+            .title("Homepage")
+        ),
+      S.divider(),
       // Singleton Settings
       S.listItem()
         .title("Einstellungen")
@@ -32,6 +43,8 @@ export const structure: StructureResolver = (S) =>
       // All other document types
       ...S.documentTypeListItems().filter(
         (listItem) =>
-          !["siteMetadata", "cookieConsent"].includes(listItem.getId() || "")
+          !["siteMetadata", "cookieConsent", "homePage"].includes(
+            listItem.getId() || ""
+          )
       ),
     ]);

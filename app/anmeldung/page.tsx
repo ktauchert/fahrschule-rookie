@@ -466,7 +466,7 @@ export default function AnmeldungPage() {
                 030 123 456 78
               </a>
               <a
-                href="mailto:info@fahrschule-rookie.de"
+                href="mailto:fahrschule-rookie@berlin.de"
                 className="inline-flex items-center gap-2 text-rookie-blue hover:text-rookie-orange font-semibold transition-colors"
               >
                 <svg
@@ -482,7 +482,7 @@ export default function AnmeldungPage() {
                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                   />
                 </svg>
-                info@fahrschule-rookie.de
+                fahrschule-rookie@berlin.de
               </a>
             </div>
           </div>

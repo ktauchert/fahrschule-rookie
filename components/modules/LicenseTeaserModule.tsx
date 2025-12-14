@@ -11,6 +11,7 @@ interface LicenseClass {
   slug: string;
   shortDescription?: string;
   icon?: string;
+  availableAsExpress?: boolean;
   priceFrom?: number;
 }
 
@@ -19,6 +20,7 @@ interface LicenseTeaserModuleProps {
   headline?: string;
   description?: string;
   classes?: LicenseClass[];
+  showViewAllButton?: boolean;
 }
 
 /**
@@ -31,6 +33,7 @@ export function LicenseTeaserModule({
   headline,
   description,
   classes = [],
+  showViewAllButton = false,
 }: LicenseTeaserModuleProps) {
   const ref = React.useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -76,7 +79,14 @@ export function LicenseTeaserModule({
                 href={`/fuehrerschein/${licenseClass.slug}`}
                 className="block group h-full"
               >
-                <div className="h-full bg-gray-50 rounded-xl p-6 border-2 border-transparent hover:border-rookie-blue transition-all duration-300 hover:shadow-xl">
+                <div className="h-full bg-gray-50 rounded-xl p-6 border-2 border-transparent hover:border-rookie-blue transition-all duration-300 hover:shadow-xl relative">
+                  {/* Express Badge */}
+                  {licenseClass.availableAsExpress && (
+                    <div className="absolute top-4 right-4 bg-rookie-orange text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
+                      auch Express
+                    </div>
+                  )}
+
                   {/* Icon */}
                   {licenseClass.icon && (
                     <div className="text-4xl mb-4 transition-transform duration-300 group-hover:scale-110">
@@ -125,6 +135,31 @@ export function LicenseTeaserModule({
             </motion.div>
           ))}
         </div>
+
+        {/* View All Button (only on homepage) */}
+        {showViewAllButton && (
+          <div className="text-center mt-12 md:mt-16">
+            <Link
+              href="/fuehrerschein"
+              className="inline-flex items-center justify-center gap-3 bg-rookie-blue hover:bg-rookie-blue/90 text-white font-semibold text-lg px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+            >
+              Alle Führerscheinklassen anzeigen
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M13 7l5 5m0 0l-5 5m5-5H6"
+                />
+              </svg>
+            </Link>
+          </div>
+        )}
       </div>
 
       {/* Accessibility: reduced motion support */}

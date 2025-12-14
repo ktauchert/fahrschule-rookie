@@ -30,4 +30,5 @@ export function makeFetcher<T = unknown>(query: string) {
   };
 }
 
-export default { runQuery, makeFetcher };
+const queryClient = { runQuery, makeFetcher };
+export default queryClient;

@@ -70,17 +70,16 @@ export function Footer({ locations: propLocations }: FooterProps) {
 
   const quickLinks = [
     { label: "Führerscheinklassen", href: "/fuehrerschein" },
-    { label: "Intensivkurse", href: "/intensivkurse" },
-    { label: "Preise", href: "/preise" },
-    { label: "FAQ", href: "/faq" },
-    { label: "Team", href: "/team" },
+    { label: "Express Ausbildung", href: "/express-ausbildung" },
+    { label: "Anmeldung", href: "/anmeldung" },
+    { label: "Über uns", href: "/ueber-uns" },
   ];
 
   const legalLinks = [
     { label: "Impressum", href: "/impressum" },
     { label: "Datenschutz", href: "/datenschutz" },
     { label: "AGB", href: "/agb" },
-    { label: "Widerrufsrecht", href: "/widerrufsrecht" },
+    // { label: "Widerrufsrecht", href: "/widerrufsrecht" },
   ];
 
   return (
@@ -206,27 +205,26 @@ export function Footer({ locations: propLocations }: FooterProps) {
           {/* Opening Hours & Contact */}
           <div className="lg:col-span-1">
             <h3 className="text-lg font-bold mb-4 text-rookie-orange">
-              Öffnungszeiten
+              Büro Zehlendorf
             </h3>
-            <div className="space-y-2 text-sm text-gray-400 mb-6">
+            <div className="space-y-2 text-sm text-gray-400 mb-4">
+              <p className="text-white font-semibold">Öffnungszeiten:</p>
               <div className="flex justify-between">
                 <span>Mo - Fr:</span>
-                <span className="text-white">10:00 - 19:00</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Sa:</span>
-                <span className="text-white">10:00 - 14:00</span>
-              </div>
-              <div className="flex justify-between">
-                <span>So:</span>
-                <span className="text-white">Geschlossen</span>
+                <span className="text-white">15:00 - 18:00</span>
               </div>
             </div>
             <a
-              href="mailto:info@fahrschule-rookie.de"
-              className="text-rookie-blue hover:text-rookie-orange transition-colors block mb-2"
+              href="tel:03081560094"
+              className="text-rookie-blue hover:text-rookie-orange transition-colors block mb-2 font-semibold"
             >
-              info@fahrschule-rookie.de
+              030 8156094
+            </a>
+            <a
+              href="mailto:fahrschule-rookie@berlin.de"
+              className="text-rookie-blue hover:text-rookie-orange transition-colors block mb-4"
+            >
+              fahrschule-rookie@berlin.de
             </a>
             <Link
               href="/anmeldung"

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { urlFor } from "@/sanity/lib/image";
@@ -32,11 +31,23 @@ interface Location {
   googleMapsUrl?: string;
 }
 
+interface PickupPoint {
+  name: string;
+  locations: Array<{
+    point: string;
+    address?: string;
+  }>;
+  availableFrom?: string;
+}
+
 interface LocationsModuleProps {
   _key: string;
   headline?: string;
   description?: string;
   locations?: Location[];
+  showPickupPoints?: boolean;
+  pickupPointsHeadline?: string;
+  pickupPoints?: PickupPoint[];
 }
 
 /**
@@ -48,9 +59,13 @@ export function LocationsModule({
   headline = "Unsere Standorte",
   description,
   locations = [],
+  showPickupPoints = false,
+  pickupPointsHeadline = "Flexible Pick-up-Punkte für Deine Fahrstunden",
+  pickupPoints = [],
 }: LocationsModuleProps) {
   const ref = React.useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [activeTooltip, setActiveTooltip] = React.useState<string | null>(null);
 
   if (locations.length === 0) {
     return null;
@@ -242,6 +257,109 @@ export function LocationsModule({
             );
           })}
         </div>
+
+        {/* Pick-up Points Section */}
+        {showPickupPoints && pickupPoints && pickupPoints.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="mt-16 pt-12 border-t-2 border-dashed border-gray-300"
+          >
+            <div className="text-center mb-8">
+              <h3 className="text-2xl md:text-3xl font-bold font-display text-rookie-dark mb-3">
+                {pickupPointsHeadline}
+              </h3>
+              <p className="text-gray-600">
+                Kürzere Anfahrt zu Deinen Fahrstunden
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              {pickupPoints.map((region, index) => (
+                <div
+                  key={index}
+                  className="relative bg-gradient-to-br from-rookie-blue/5 to-rookie-blue/10 rounded-xl p-6 border-2 border-dashed border-rookie-blue/30 hover:border-rookie-blue/50 transition-all duration-300"
+                >
+                  <div className="flex items-start justify-between mb-3">
+                    <h4 className="text-lg font-bold text-rookie-dark">
+                      {region.name}
+                    </h4>
+                    {region.availableFrom && (
+                      <span className="text-xs bg-rookie-orange/10 text-rookie-orange px-2 py-1 rounded-full font-semibold">
+                        ab {region.availableFrom}
+                      </span>
+                    )}
+                  </div>
+
+                  <ul className="space-y-2">
+                    {region.locations.map((point, pointIdx) => (
+                      <li
+                        key={pointIdx}
+                        className="relative group"
+                        onMouseEnter={() =>
+                          setActiveTooltip(`${index}-${pointIdx}`)
+                        }
+                        onMouseLeave={() => setActiveTooltip(null)}
+                      >
+                        <div className="flex items-center gap-2 text-gray-700">
+                          <svg
+                            className="w-4 h-4 text-rookie-blue flex-shrink-0"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                            />
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                            />
+                          </svg>
+                          <span className="font-medium">{point.point}</span>
+                          {point.address && (
+                            <svg
+                              className="w-4 h-4 text-gray-400 cursor-help"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                              />
+                            </svg>
+                          )}
+                        </div>
+
+                        {/* Tooltip */}
+                        {point.address &&
+                          activeTooltip === `${index}-${pointIdx}` && (
+                            <div className="absolute left-0 top-full mt-2 z-10 bg-white shadow-xl rounded-lg p-3 border border-gray-200 w-64 text-sm text-gray-600">
+                              <div className="absolute -top-2 left-4 w-4 h-4 bg-white border-l border-t border-gray-200 transform rotate-45" />
+                              {point.address}
+                            </div>
+                          )}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-4 pt-4 border-t border-dashed border-rookie-blue/20 text-xs text-gray-500 italic">
+                    Nur für Fahrstunden · Keine Büroräume
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
       </div>
 
       {/* Accessibility */}

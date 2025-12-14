@@ -12,14 +12,6 @@ export interface HeroCtaModule {
   backgroundImage?: SanityImage;
 }
 
-export interface LicenseTeaserModule {
-  _type: "LicenseTeaserModule";
-  _key: string;
-  headline?: string;
-  description?: string;
-  classes?: LicenseClass[];
-}
-
 export interface PromoBoxModule {
   _type: "PromoBoxModule";
   _key: string;
@@ -43,9 +35,36 @@ export interface LicenseClass {
   slug: string;
   shortDescription?: string;
   icon?: string;
+  availableAsExpress?: boolean;
   priceFrom?: number;
 }
-
+export interface LocationTeaser {
+  _id: string;
+  name: string;
+  slug: string;
+  address: {
+    street: string;
+    postal: string;
+    city: string;
+  };
+  contact?: {
+    phone?: string;
+    whatsapp?: string;
+    email?: string;
+  };
+  openingHours?: Array<{
+    days: string;
+    hours: string;
+  }>;
+  image?: {
+    asset: {
+      _ref: string;
+      _type: string;
+    };
+    alt?: string;
+  };
+  description?: string;
+}
 export interface SanityImage {
   asset?: {
     _ref: string;
@@ -78,7 +97,7 @@ export interface PageData {
     metaDescription?: string;
     ogImage?: SanityImage;
   };
-  modules?: Array<HeroCtaModule | LicenseTeaserModule | PromoBoxModule>;
+  modules?: Array<HeroCtaModule | PromoBoxModule>;
 }
 
-export type PageModule = HeroCtaModule | LicenseTeaserModule | PromoBoxModule;
+export type PageModule = HeroCtaModule | PromoBoxModule;

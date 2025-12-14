@@ -15,8 +15,8 @@ interface HeroCtaModuleProps {
   backgroundImage?: {
     asset?: { _ref: string; _type: string };
     alt?: string;
-    hotspot?: any;
-    crop?: any;
+    hotspot?: unknown;
+    crop?: unknown;
   };
 }
 
@@ -78,7 +78,7 @@ export function HeroCtaModule({
 
           {/* CTA Button */}
           <Link
-            href="/anmeldung"
+            href={ctaLink}
             className="inline-flex items-center gap-3 bg-rookie-blue hover:bg-rookie-orange text-white font-semibold text-lg px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
           >
             {ctaText}

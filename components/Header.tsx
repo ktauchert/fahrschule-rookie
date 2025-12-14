@@ -15,10 +15,10 @@ export function Header() {
 
   const navItems = [
     { label: "Führerscheinklassen", href: "/fuehrerschein" },
-    { label: "Intensivkurse", href: "/intensivkurse" },
-    { label: "Standorte", href: "#standorte" },
+    { label: "Express Ausbildung", href: "/express-ausbildung" },
+    // { label: "Standorte", href: "#standorte" },
     { label: "Über uns", href: "/ueber-uns" },
-    { label: "Kontakt", href: "/kontakt" },
+    // { label: "Kontakt", href: "/kontakt" },
   ];
 
   return (

@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import { AnmeldeButton } from "@/components/AnmeldeButton";
 
 export const metadata: Metadata = {
@@ -142,14 +141,15 @@ export default function UeberUnsPage() {
                 24/7 Digital
               </h3>
               <p className="text-gray-700 leading-relaxed mb-4">
-                Unser „Büro" ist an allen Tagen des Jahres geöffnet! Dank des
-                Online-Zugangs können 24 Stunden am Tag Termine gemacht werden.
-                Kein kompliziertes Aufschreiben – alles in Deiner App!
+                Unser &bdquo;Büro&ldquo; ist an allen Tagen des Jahres geöffnet!
+                Dank des Online-Zugangs können 24 Stunden am Tag Termine gemacht
+                werden. Kein kompliziertes Aufschreiben &ndash; alles in Deiner
+                App!
               </p>
               <div className="bg-white rounded-lg p-4 border border-purple-200">
                 <p className="text-sm text-gray-600">
-                  <strong className="text-purple-600">💳 Bargeldlos</strong> –
-                  Einfache Abrechnung ohne Bargeld
+                  <strong className="text-purple-600">💳 Bargeldlos</strong>{" "}
+                  &ndash; Einfache Abrechnung ohne Bargeld
                 </p>
               </div>
             </div>
@@ -333,7 +333,7 @@ export default function UeberUnsPage() {
               </a>
 
               <a
-                href="mailto:info@fahrschule-rookie.de"
+                href="mailto:fahrschule-rookie@berlin.de"
                 className="flex flex-col items-center text-center p-6 bg-orange-50 rounded-xl hover:bg-orange-100 transition-colors group"
               >
                 <div className="w-14 h-14 bg-rookie-orange text-white rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
@@ -355,7 +355,7 @@ export default function UeberUnsPage() {
                   E-Mail
                 </div>
                 <div className="text-rookie-orange font-bold text-sm break-all">
-                  info@fahrschule-rookie.de
+                  fahrschule-rookie@berlin.de
                 </div>
                 <div className="text-xs text-gray-500 mt-2">
                   24/7 erreichbar

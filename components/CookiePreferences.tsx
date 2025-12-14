@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import type { CookieConsentSettings } from "@/sanity/types/cookieConsent";
 import {
@@ -15,15 +15,10 @@ interface CookiePreferencesProps {
 }
 
 export function CookiePreferences({ settings }: CookiePreferencesProps) {
-  const [preferences, setPreferences] = useState<CookiePreferences>({
-    necessary: true,
-    analytics: false,
-  });
+  const [preferences, setPreferences] = useState<CookiePreferences>(() =>
+    getCookiePreferences()
+  );
   const [isSaved, setIsSaved] = useState(false);
-
-  useEffect(() => {
-    setPreferences(getCookiePreferences());
-  }, []);
 
   const handleToggleAnalytics = () => {
     setPreferences((prev) => ({
