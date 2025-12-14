@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 /**
@@ -30,9 +31,14 @@ export function Header() {
             href="/"
             className="flex items-center gap-3 text-2xl font-bold text-rookie-dark hover:text-rookie-blue transition-colors"
           >
-            <div className="w-10 h-10 bg-rookie-blue rounded-full flex items-center justify-center text-white text-xl">
-              R
-            </div>
+            <Image
+              src="/Logo.jpg"
+              alt="Fahrschule Rookie Logo"
+              width={50}
+              height={50}
+              className="h-12 w-12 rounded-full object-cover"
+              priority
+            />
             <span className="font-display">
               Fahrschule <span className="text-rookie-orange">Rookie</span>
             </span>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 interface FooterProps {
   locations?: Array<{
@@ -90,9 +91,13 @@ export function Footer({ locations: propLocations }: FooterProps) {
           {/* Brand Section */}
           <div className="lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-rookie-orange rounded-full flex items-center justify-center text-white text-xl font-bold">
-                R
-              </div>
+              <Image
+                src="/Logo.jpg"
+                alt="Fahrschule Rookie Logo"
+                width={40}
+                height={40}
+                className="h-10 w-10 rounded-full object-cover"
+              />
               <span className="text-xl font-bold font-display">
                 Fahrschule <span className="text-rookie-orange">Rookie</span>
               </span>
