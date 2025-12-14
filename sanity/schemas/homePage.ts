@@ -11,12 +11,6 @@ export const homePage = defineType({
   name: "homePage",
   title: "Homepage",
   type: "document",
-  // Singleton: Only one document allowed
-  __experimental_actions: [
-    "update",
-    "publish",
-    /* 'create' and 'delete' are excluded */
-  ],
   fields: [
     defineField({
       name: "title",
