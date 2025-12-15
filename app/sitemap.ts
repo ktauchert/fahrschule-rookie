@@ -103,15 +103,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
     // Alle zusammenführen
-    return [...staticPages, ...dynamicPages, ...licensePages, ...promoPageUrls];
+    return [...staticPages, ...licensePages, ...promoPageUrls];
   } catch (error) {
     console.error("Error generating sitemap:", error);
 
     // Fallback: Nur statische Seiten
     return [
       {
-    // Alle zusammenführen
-    return [...staticPages, ...licensePages, ...promoPageUrls];
+        url: BASE_URL,
+        lastModified: new Date(),
         changeFrequency: "weekly",
         priority: 1.0,
       },
