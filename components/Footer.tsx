@@ -80,7 +80,7 @@ export function Footer({ locations: propLocations }: FooterProps) {
     { label: "Impressum", href: "/impressum" },
     { label: "Datenschutz", href: "/datenschutz" },
     { label: "AGB", href: "/agb" },
-    // { label: "Widerrufsrecht", href: "/widerrufsrecht" },
+    { label: "Cookie-Einstellungen", href: "/cookie-einstellungen" },
   ];
 
   return (
@@ -258,9 +258,41 @@ export function Footer({ locations: propLocations }: FooterProps) {
       <div className="border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-gray-400">
-              © {currentYear} Fahrschule Rookie Berlin. Alle Rechte vorbehalten.
-            </p>
+            <div className="flex flex-col items-center md:items-start gap-2">
+              <p className="text-sm text-gray-400">
+                © {currentYear} Fahrschule Rookie Berlin. Alle Rechte
+                vorbehalten.
+              </p>
+              <p className="text-xs text-gray-500">
+                Design & Entwicklung:{" "}
+                <a
+                  href="https://ktauchert.de"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-rookie-orange hover:text-white transition-colors"
+                >
+                  ktauchert.de
+                </a>
+                {" | "}
+                <a
+                  href="https://github.com/ktauchert"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  GitHub
+                </a>
+                {" | "}
+                <a
+                  href="https://www.linkedin.com/in/ktauchert/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  LinkedIn
+                </a>
+              </p>
+            </div>
             <div className="flex flex-wrap justify-center gap-4 text-sm">
               {legalLinks.map((link) => (
                 <Link

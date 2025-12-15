@@ -6,10 +6,6 @@ const BASE_URL =
 
 // GROQ Query für alle öffentlichen Seiten
 const SITEMAP_QUERY = `{
-  "pages": *[_type == "page" && defined(slug.current)] {
-    "slug": slug.current,
-    _updatedAt
-  },
   "licenseClasses": *[_type == "licenseClass" && defined(slug.current)] {
     "slug": slug.current,
     _updatedAt
@@ -24,12 +20,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     // Daten aus Sanity laden
     const data = await sanityClient.fetch<{
-      pages: Array<{ slug: string; _updatedAt: string }>;
       licenseClasses: Array<{ slug: string; _updatedAt: string }>;
       promoPages: Array<{ slug: string; _updatedAt: string }>;
     }>(SITEMAP_QUERY, {}, { next: { revalidate: 3600 } });
 
-    const { pages, licenseClasses, promoPages } = data;
+    const { licenseClasses, promoPages } = data;
 
     // Statische Seiten
     const staticPages: MetadataRoute.Sitemap = [
@@ -89,14 +84,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       },
     ];
 
-    // Dynamische Seiten aus Sanity
-    const dynamicPages: MetadataRoute.Sitemap = pages.map((page) => ({
-      url: `${BASE_URL}/${page.slug}`,
-      lastModified: new Date(page._updatedAt),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    }));
-
     // Führerscheinklassen
     const licensePages: MetadataRoute.Sitemap = licenseClasses.map(
       (license) => ({
@@ -123,8 +110,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Fallback: Nur statische Seiten
     return [
       {
-        url: BASE_URL,
-        lastModified: new Date(),
+    // Alle zusammenführen
+    return [...staticPages, ...licensePages, ...promoPageUrls];
         changeFrequency: "weekly",
         priority: 1.0,
       },
