@@ -25,7 +25,7 @@ interface LicenseClass {
 }
 
 export const metadata: Metadata = {
-  title: "Alle Führerscheinklassen | Fahrschule Rookie Berlin",
+  title: "Alle Führerscheinklassen | Fahrschule Rookie",
   description:
     "Übersicht aller Führerscheinklassen bei Fahrschule Rookie: PKW, Motorrad, Anhänger und mehr. Finde deine passende Führerscheinklasse in Berlin.",
 };

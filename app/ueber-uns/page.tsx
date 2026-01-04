@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { AnmeldeButton } from "@/components/AnmeldeButton";
 
 export const metadata: Metadata = {
-  title: "Über uns",
+  title: "Über uns | Fahrschule Rookie",
   description:
     "Lerne die Fahrschule Rookie kennen: Modernes Team, moderne Fahrzeuge und ein Ausbildungskonzept, das Spaß macht. Automatik-Ausbildung, moderne Technik und digitale Services.",
   openGraph: {
