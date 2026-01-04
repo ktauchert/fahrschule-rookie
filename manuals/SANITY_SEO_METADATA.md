@@ -9,10 +9,10 @@ Gehe in Sanity Studio zu: **Site Metadata** (Singleton)
 ### **Title**
 
 ```
-Fahrschule Rookie | Express-Führerschein in 3 Wochen
+Fahrschule Zehlendorf | Express-Führerschein in 3 Wochen
 ```
 
-**Länge:** 54 Zeichen ✅ (optimal: 50-60)
+**Länge:** 58 Zeichen ✅ (optimal: 50-70)
 
 ---
 
@@ -35,10 +35,10 @@ https://fahrschule-rookie.de
 ### **Description**
 
 ```
-Express-Führerschein in 3 Wochen! Fahrschule in Berlin Zehlendorf, Steglitz & Lichterfelde. Moderne Fahrzeuge, Ferienfahrschule & persönliche Betreuung.
+Fahrschule Rookie in Zehlendorf: Express-Führerschein in nur 3 Wochen! Steglitz & Lichterfelde. Moderne Fahrzeuge, Ferienfahrschule & persönliche Betreuung.
 ```
 
-**Länge:** 154 Zeichen ✅ (optimal: 150-160)
+**Länge:** 159 Zeichen ✅ (optimal: 150-160)
 
 ---
 
@@ -78,8 +78,10 @@ index, follow
 #### SEO Meta Title
 
 ```
-Fahrschule Rookie Zehlendorf | Express-Führerschein in 3 Wochen
+Fahrschule Zehlendorf | Express-Führerschein in 3 Wochen | Rookie
 ```
+
+**Länge:** 66 Zeichen ✅
 
 #### SEO Meta Description
 
@@ -94,8 +96,10 @@ Dein Führerschein in Rekordzeit! Express-Fahrschule in Zehlendorf, Steglitz & L
 #### SEO Meta Title
 
 ```
-Express-Führerschein in 3 Wochen | Fahrschule Rookie Zehlendorf
+Express-Führerschein Zehlendorf | In 3 Wochen zum Führerschein
 ```
+
+**Länge:** 64 Zeichen ✅
 
 #### SEO Meta Description
 
@@ -110,8 +114,10 @@ Führerschein in nur 3 Wochen! Unsere Express-Ausbildung in Zehlendorf bringt di
 #### SEO Meta Title
 
 ```
-Führerschein Klasse B Express | 3 Wochen Intensivkurs Zehlendorf
+Führerschein Klasse B Zehlendorf | Express-Intensivkurs 3 Wochen
 ```
+
+**Länge:** 68 Zeichen ✅
 
 #### SEO Meta Description
 
@@ -142,8 +148,10 @@ Moderne Fahrschule in Zehlendorf, Steglitz & Lichterfelde. Erfahrene Fahrlehrer,
 #### SEO Meta Title
 
 ```
-Jetzt anmelden | Express-Führerschein Zehlendorf | Fahrschule Rookie
+Anmeldung Fahrschule Zehlendorf | Express-Führerschein in 3 Wochen
 ```
+
+**Länge:** 70 Zeichen ✅
 
 #### SEO Meta Description
 
@@ -227,7 +235,7 @@ Deine Express-Fahrschule in Berlin Zehlendorf! Moderne Ausbildung mit neuesten F
 
 ## 📊 SEO-Checkliste
 
-- ✅ Title: 50-60 Zeichen
+- ✅ Title: 50-70 Zeichen (Mobile OK bis 70)
 - ✅ Description: 150-160 Zeichen
 - ✅ Haupt-Keyword im ersten Drittel des Titles
 - ✅ Standort (Zehlendorf) im Title

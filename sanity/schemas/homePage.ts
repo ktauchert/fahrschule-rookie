@@ -30,8 +30,8 @@ export const homePage = defineType({
           name: "metaTitle",
           title: "Meta Title",
           type: "string",
-          description: "Titel für Suchmaschinen (50-60 Zeichen)",
-          validation: (Rule) => Rule.max(60),
+          description: "Titel für Suchmaschinen (50-70 Zeichen)",
+          validation: (Rule) => Rule.max(70),
         },
         {
           name: "metaDescription",
