@@ -46,11 +46,11 @@ export function generatePageMetadata(
   const baseUrl = globalMeta?.canonicalUrl || "https://fahrschule-rookie.de";
 
   // Use page-specific values, fall back to global defaults
-  // Only add suffix if no custom metaTitle is provided
+  // Add siteName suffix only if no custom metaTitle is provided
   const hasCustomTitle = !!pageSEO.metaTitle;
   const baseTitle =
     pageSEO.metaTitle || globalMeta?.title || "Fahrschule Rookie Berlin";
-  const title = hasCustomTitle ? baseTitle : baseTitle;
+  const title = hasCustomTitle ? baseTitle : `${baseTitle} | ${siteName}`;
 
   const description =
     pageSEO.metaDescription ||

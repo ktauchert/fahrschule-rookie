@@ -1,21 +1,19 @@
 import { Metadata } from "next";
 import { AnmeldeButton } from "@/components/AnmeldeButton";
+import { generatePageMetadata } from "@/lib/seo";
+import { fetchMetadata } from "@/sanity/queries/metadata";
+import type { SiteMetadata } from "@/sanity/types/siteMetadata";
 
-export const metadata: Metadata = {
-  title: "Über uns",
-  description:
-    "Lerne die Fahrschule Rookie kennen: Modernes Team, moderne Fahrzeuge und ein Ausbildungskonzept, das Spaß macht. Automatik-Ausbildung, moderne Technik und digitale Services.",
-  openGraph: {
-    title: "Über uns",
-    description:
-      "Lerne die Fahrschule Rookie kennen: Modernes Team, moderne Fahrzeuge und ein Ausbildungskonzept, das Spaß macht.",
-    locale: "de_DE",
-    type: "website",
-  },
-  alternates: {
-    canonical: "https://fahrschule-rookie.de/ueber-uns",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const globalMeta = (await fetchMetadata()) as SiteMetadata | null;
+
+  return generatePageMetadata(globalMeta, {
+    metaTitle: "Über uns | Deine Fahrschule in Zehlendorf",
+    metaDescription:
+      "Moderne Fahrschule in Zehlendorf, Steglitz & Lichterfelde. Erfahrene Fahrlehrer, Express-Kurse & moderne Fahrzeuge. Lerne uns kennen und starte deine Führerschein-Ausbildung!",
+    canonicalUrl: "https://fahrschule-rookie.de/ueber-uns",
+  });
+}
 
 export default function UeberUnsPage() {
   return (

@@ -3,6 +3,9 @@ import Link from "next/link";
 import { sanityClient } from "@/sanity/lib/client";
 import { GET_ALL_LICENSE_CLASSES_QUERY } from "@/sanity/groq/licenseClasses";
 import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
+import { generatePageMetadata } from "@/lib/seo";
+import { fetchMetadata } from "@/sanity/queries/metadata";
+import { SiteMetadata } from "@/sanity/types/siteMetadata";
 
 /**
  * License Class Overview Page
@@ -25,11 +28,16 @@ interface LicenseClass {
   specialDrives?: number;
 }
 
-export const metadata: Metadata = {
-  title: "Alle Führerscheinklassen",
-  description:
-    "Übersicht aller Führerscheinklassen bei Fahrschule Rookie: PKW, Motorrad, Anhänger und mehr. Finde deine passende Führerscheinklasse in Berlin.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const globalMeta = (await fetchMetadata()) as SiteMetadata | null;
+
+  return generatePageMetadata(globalMeta, {
+    metaTitle: "Alle Führerscheinklassen Zehlendorf | PKW, Motorrad & mehr",
+    metaDescription:
+      "Alle Führerscheinklassen bei Fahrschule Rookie Zehlendorf: PKW (B, BE), Motorrad (A, A1, A2), Anhänger & mehr. Express-Kurse verfügbar. Jetzt informieren!",
+    canonicalUrl: "https://fahrschule-rookie.de/fuehrerschein",
+  });
+}
 
 // Use global revalidate time
 export const revalidate = SANITY_REVALIDATE_TIME;

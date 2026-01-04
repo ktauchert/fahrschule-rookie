@@ -5,8 +5,12 @@ import { legalPageQuery } from "@/sanity/groq/legalPage";
 import LegalPageContent from "@/components/LegalPageContent";
 import type { LegalPage } from "@/sanity/types/legalPage";
 import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
+import { generatePageMetadata } from "@/lib/seo";
+import { fetchMetadata } from "@/sanity/queries/metadata";
+import type { SiteMetadata } from "@/sanity/types/siteMetadata";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const globalMeta = (await fetchMetadata()) as SiteMetadata | null;
   const page = await sanityClient.fetch<LegalPage>(
     legalPageQuery,
     { slug: "agb" },
@@ -14,24 +18,17 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 
   if (!page) {
-    return {
-      title: "AGB",
-    };
+    return generatePageMetadata(globalMeta, {
+      metaTitle: "AGB | Fahrschule Rookie",
+      canonicalUrl: "https://fahrschule-rookie.de/agb",
+    });
   }
 
-  return {
-    title: page.title,
-    description: page.metaDescription || page.title,
-    openGraph: {
-      title: page.title,
-      description: page.metaDescription || page.title,
-      locale: "de_DE",
-      type: "website",
-    },
-    alternates: {
-      canonical: "https://fahrschule-rookie.de/agb",
-    },
-  };
+  return generatePageMetadata(globalMeta, {
+    metaTitle: "AGB | Fahrschule Rookie",
+    metaDescription: page.metaDescription,
+    canonicalUrl: "https://fahrschule-rookie.de/agb",
+  });
 }
 
 export default async function AGBPage() {

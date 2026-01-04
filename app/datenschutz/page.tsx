@@ -5,8 +5,12 @@ import { legalPageQuery } from "@/sanity/groq/legalPage";
 import LegalPageContent from "@/components/LegalPageContent";
 import type { LegalPage } from "@/sanity/types/legalPage";
 import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
+import { generatePageMetadata } from "@/lib/seo";
+import { fetchMetadata } from "@/sanity/queries/metadata";
+import type { SiteMetadata } from "@/sanity/types/siteMetadata";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const globalMeta = (await fetchMetadata()) as SiteMetadata | null;
   const page = await sanityClient.fetch<LegalPage>(
     legalPageQuery,
     { slug: "datenschutz" },
@@ -14,24 +18,17 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 
   if (!page) {
-    return {
-      title: "Datenschutzerklärung",
-    };
+    return generatePageMetadata(globalMeta, {
+      metaTitle: "Datenschutz | Fahrschule Rookie",
+      canonicalUrl: "https://fahrschule-rookie.de/datenschutz",
+    });
   }
 
-  return {
-    title: page.title,
-    description: page.metaDescription || page.title,
-    openGraph: {
-      title: page.title,
-      description: page.metaDescription || page.title,
-      locale: "de_DE",
-      type: "website",
-    },
-    alternates: {
-      canonical: "https://fahrschule-rookie.de/datenschutz",
-    },
-  };
+  return generatePageMetadata(globalMeta, {
+    metaTitle: "Datenschutz | Fahrschule Rookie",
+    metaDescription: page.metaDescription,
+    canonicalUrl: "https://fahrschule-rookie.de/datenschutz",
+  });
 }
 
 export default async function DatenschutzPage() {

@@ -67,10 +67,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const canonicalUrl = metadata?.canonicalUrl || "https://fahrschule-rookie.de";
 
   return {
-    title: {
-      default: title,
-      template: `%s | ${siteName}`, // Erlaubt Unterseiten wie "Kontakt | Fahrschule Rookie..."
-    },
+    title: title, // Kein template - Seiten haben volle Kontrolle über ihren Titel
     description: description,
     keywords: metadata?.keywords,
     robots: metadata?.robots || "index, follow",
