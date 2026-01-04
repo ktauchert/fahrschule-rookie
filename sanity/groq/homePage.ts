@@ -10,7 +10,22 @@ export const GET_HOME_PAGE_QUERY = `
     _id,
     _type,
     title,
-    seo,
+    seo {
+      metaTitle,
+      metaDescription,
+      ogImage {
+        asset-> {
+          url,
+          metadata {
+            dimensions {
+              width,
+              height
+            }
+          }
+        },
+        alt
+      }
+    },
     modules[] {
       _type,
       _key,

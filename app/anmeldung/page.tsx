@@ -2,11 +2,11 @@ import { Metadata } from "next";
 import { AnmeldeButton } from "@/components/AnmeldeButton";
 
 export const metadata: Metadata = {
-  title: "Online-Anmeldung | Fahrschule Rookie",
+  title: "Online-Anmeldung",
   description:
     "Melde dich jetzt online für deinen Führerschein bei Fahrschule Rookie an. Schnell, einfach und unkompliziert zur Fahrausbildung.",
   openGraph: {
-    title: "Online-Anmeldung | Fahrschule Rookie",
+    title: "Online-Anmeldung",
     description:
       "Melde dich jetzt online für deinen Führerschein bei Fahrschule Rookie an. Schnell, einfach und unkompliziert zur Fahrausbildung.",
     locale: "de_DE",

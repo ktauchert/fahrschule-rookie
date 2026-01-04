@@ -75,7 +75,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   return {
-    title: page.seo?.metaTitle || `${page.title} | Fahrschule Rookie`,
+    title: page.seo?.metaTitle || page.title,
     description:
       page.seo?.metaDescription ||
       "Schnelle Führerscheinausbildung bei Fahrschule Rookie. Dein Führerschein in nur 3-4 Wochen!",

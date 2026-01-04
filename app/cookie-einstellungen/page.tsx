@@ -5,7 +5,7 @@ import type { CookieConsentSettings } from "@/sanity/types/cookieConsent";
 import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
 
 export const metadata = {
-  title: "Cookie-Einstellungen | Fahrschule Rookie",
+  title: "Cookie-Einstellungen",
   description:
     "Verwalten Sie Ihre Cookie-Einstellungen und Datenschutzpräferenzen für die Fahrschule Rookie Website.",
   robots: "noindex, nofollow",

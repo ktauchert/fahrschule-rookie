@@ -9,10 +9,10 @@ Gehe in Sanity Studio zu: **Site Metadata** (Singleton)
 ### **Title**
 
 ```
-Fahrschule Rookie Zehlendorf | Express-Führerschein in 3 Wochen
+Fahrschule Rookie | Express-Führerschein in 3 Wochen
 ```
 
-**Länge:** 59 Zeichen ✅ (optimal: 50-60)
+**Länge:** 54 Zeichen ✅ (optimal: 50-60)
 
 ---
 
@@ -35,10 +35,10 @@ https://fahrschule-rookie.de
 ### **Description**
 
 ```
-Express-Führerschein in 3 Wochen! Deine Fahrschule in Berlin Zehlendorf, Steglitz & Lichterfelde. Moderne Ausbildung mit neuesten Fahrzeugen, Ferienfahrschule & persönliche Betreuung.
+Express-Führerschein in 3 Wochen! Fahrschule in Berlin Zehlendorf, Steglitz & Lichterfelde. Moderne Fahrzeuge, Ferienfahrschule & persönliche Betreuung.
 ```
 
-**Länge:** 158 Zeichen ✅ (optimal: 150-160)
+**Länge:** 154 Zeichen ✅ (optimal: 150-160)
 
 ---
 

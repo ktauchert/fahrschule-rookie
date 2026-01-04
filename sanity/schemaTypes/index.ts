@@ -11,6 +11,9 @@ import { location } from "../schemas/location";
 import legalPage from "../schemas/legalPage";
 import expressCoursePage from "../schemas/expressCoursePage";
 
+// Object types
+import { seoMetadata } from "../schemas/objects/seoMetadata";
+
 // Module types
 import { heroCtaModule } from "../schemas/heroCtaModule";
 import { licenseTeaserModule } from "../schemas/licenseTeaserModule";
@@ -35,6 +38,9 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     promoPage,
     location,
     legalPage,
+
+    // Object types (reusable)
+    seoMetadata,
 
     // Module types (objects)
     heroCtaModule,
