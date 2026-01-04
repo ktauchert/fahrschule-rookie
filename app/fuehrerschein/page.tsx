@@ -39,9 +39,6 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-// Use global revalidate time
-export const revalidate = SANITY_REVALIDATE_TIME;
-
 export default async function FuehrerscheinPage() {
   // Fetch all license classes
   const licenseClasses = await sanityClient.fetch<LicenseClass[]>(
