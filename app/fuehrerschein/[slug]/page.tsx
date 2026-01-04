@@ -1,7 +1,7 @@
 import { sanityClient } from "@/sanity/lib/client";
 import { GET_LICENSE_CLASS_QUERY } from "@/sanity/groq/licenseClass";
 import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { Metadata } from "next";
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
@@ -58,11 +58,9 @@ export async function generateMetadata({
     console.error("Failed to fetch license class for metadata:", error);
   }
 
+  // Redirect to home if license class not found
   if (!licenseClass) {
-    return {
-      title: `Führerschein Klasse ${slug.toUpperCase()}`,
-      description: `Informationen zur Führerscheinklasse ${slug.toUpperCase()} bei Fahrschule Rookie Berlin.`,
-    };
+    redirect("/");
   }
 
   return {
@@ -108,8 +106,9 @@ export default async function FuehrerscheinPage({
     console.error("Failed to fetch license class:", error);
   }
 
+  // Redirect to home if license class not found (handles old Google links)
   if (!licenseClass) {
-    notFound();
+    redirect("/");
   }
 
   return (

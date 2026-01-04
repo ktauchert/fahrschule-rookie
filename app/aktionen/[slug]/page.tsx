@@ -3,6 +3,7 @@ import { GET_PROMO_PAGE_QUERY } from "@/sanity/groq/promoPage";
 import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
 import { ModuleRenderer } from "@/components/ModuleRenderer";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 interface AktionenPageProps {
   params: Promise<{
@@ -40,11 +41,10 @@ export default async function AktionenPage({ params }: AktionenPageProps) {
     );
   }
 
-  // If no Sanity data, show placeholder
-  // In production, you might want to call notFound() here
-  // if (!promoPage) {
-  //   notFound();
-  // }
+  // Redirect to home if no promo page found (handles old Google links)
+  if (!promoPage) {
+    redirect("/");
+  }
 
   return (
     <main>

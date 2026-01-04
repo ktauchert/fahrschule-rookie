@@ -3,6 +3,7 @@ import { GET_LANDING_PAGE_QUERY } from "@/sanity/groq/landingPage";
 import { ModuleRenderer } from "@/components/ModuleRenderer";
 import type { PageData } from "@/sanity/types/modules";
 import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
+import { redirect } from "next/navigation";
 
 /**
  * Example: Landing Page Component
@@ -12,13 +13,14 @@ import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
  */
 
 interface LandingPageProps {
-  params: {
+  params: Promise<{
     slug?: string;
-  };
+  }>;
 }
 
 export default async function LandingPage({ params }: LandingPageProps) {
-  const slug = params.slug || "home";
+  const { slug: slugParam } = await params;
+  const slug = slugParam || "home";
 
   // Fetch page data from Sanity with ISR
   const pageData = await sanityClient.fetch<PageData>(
@@ -32,20 +34,9 @@ export default async function LandingPage({ params }: LandingPageProps) {
     }
   );
 
-  // Handle 404
+  // Redirect to home if page not found (handles old Google links)
   if (!pageData) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold text-rookie-dark mb-4">
-            Seite nicht gefunden
-          </h1>
-          <p className="text-gray-600">
-            Die angeforderte Seite konnte nicht gefunden werden.
-          </p>
-        </div>
-      </div>
-    );
+    redirect("/");
   }
 
   return (
@@ -74,16 +65,16 @@ export default async function LandingPage({ params }: LandingPageProps) {
  * Generate metadata for SEO
  */
 export async function generateMetadata({ params }: LandingPageProps) {
-  const slug = params.slug || "home";
+  const { slug: slugParam } = await params;
+  const slug = slugParam || "home";
 
   const pageData = await sanityClient.fetch<PageData>(GET_LANDING_PAGE_QUERY, {
     slug,
   });
 
+  // Redirect to home if page not found
   if (!pageData) {
-    return {
-      title: "Seite nicht gefunden",
-    };
+    redirect("/");
   }
 
   return {

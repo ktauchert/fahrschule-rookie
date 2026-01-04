@@ -38,8 +38,8 @@ export default function UeberUnsPage() {
         <div className="container mx-auto px-4 max-w-5xl">
           {/* Vertrauenssache */}
           <div className="mb-16">
-            <div className="flex items-start gap-6 mb-8">
-              <div className="shrink-0 w-16 h-16 bg-rookie-orange text-white rounded-full flex items-center justify-center text-2xl">
+            <div className="flex items-start flex-col sm:flex-row gap-6 mb-8">
+              <div className="shrink-0 w-16 h-16 mx-auto bg-rookie-orange text-white rounded-full flex items-center justify-center text-2xl">
                 ❤️
               </div>
               <div>
