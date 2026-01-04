@@ -69,8 +69,10 @@ export default function AnmeldungPage() {
                 <div className="w-16 h-16 bg-rookie-blue text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
                   1
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Zeitsparend</h3>
-                <p className="text-gray-600">
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                  Zeitsparend
+                </h3>
+                <p className="text-gray-700">
                   Wir bereiten Deine Unterlagen vor – keine Wartezeiten vor Ort
                 </p>
               </div>
@@ -78,8 +80,10 @@ export default function AnmeldungPage() {
                 <div className="w-16 h-16 bg-rookie-orange text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
                   2
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Unverbindlich</h3>
-                <p className="text-gray-600">
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                  Unverbindlich
+                </h3>
+                <p className="text-gray-700">
                   Keine rechtliche Bindung – Du kannst Dich in Ruhe entscheiden
                 </p>
               </div>
@@ -87,8 +91,10 @@ export default function AnmeldungPage() {
                 <div className="w-16 h-16 bg-rookie-blue text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
                   3
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Flexibel</h3>
-                <p className="text-gray-600">
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                  Flexibel
+                </h3>
+                <p className="text-gray-700">
                   Drei Ausbildungskonzepte zur Auswahl – frag uns!
                 </p>
               </div>
@@ -118,7 +124,7 @@ export default function AnmeldungPage() {
                   </svg>
                   Persönliche Daten
                 </h3>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-gray-700">
                   <li>• Anrede, Vor- und Nachname</li>
                   <li>• Geburtsdatum und -ort</li>
                   <li>• Familienstand & Staatsangehörigkeit</li>
@@ -142,7 +148,7 @@ export default function AnmeldungPage() {
                   </svg>
                   Adresse & Kontakt
                 </h3>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-gray-700">
                   <li>• PLZ, Ort, Straße und Hausnummer</li>
                   <li>• E-Mail-Adresse (wichtig!)</li>
                   <li>• Mobil- und Telefonnummer</li>
@@ -165,7 +171,7 @@ export default function AnmeldungPage() {
                   </svg>
                   Führerschein
                 </h3>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-gray-700">
                   <li>• Gewünschte Führerscheinklasse(n)</li>
                   <li>• Sprache für die Theorieprüfung</li>
                   <li>• Vorherige Fahrerlaubnis (falls vorhanden)</li>
@@ -189,7 +195,7 @@ export default function AnmeldungPage() {
                   </svg>
                   Zahlungsinformationen
                 </h3>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-gray-700">
                   <li>• IBAN & Kontoinhaber</li>
                   <li>• Optional: Abweichende Rechnungsadresse</li>
                 </ul>
@@ -216,10 +222,10 @@ export default function AnmeldungPage() {
                   1
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-1">
+                  <h3 className="font-semibold text-gray-900 text-lg mb-1">
                     Formular ausfüllen
                   </h3>
-                  <p className="text-gray-600">
+                  <p className="text-gray-700">
                     Klicke auf den Button unten und fülle das Online-Formular
                     mit deinen persönlichen Daten aus.
                   </p>
@@ -230,10 +236,10 @@ export default function AnmeldungPage() {
                   2
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-1">
+                  <h3 className="font-semibold text-gray-900 text-lg mb-1">
                     Führerscheinklasse wählen
                   </h3>
-                  <p className="text-gray-600">
+                  <p className="text-gray-700">
                     Wähle die gewünschte Führerscheinklasse (z.B. B, A, BE) und
                     deinen Wunschtermin für den Start.
                   </p>
@@ -244,10 +250,10 @@ export default function AnmeldungPage() {
                   3
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-1">
+                  <h3 className="font-semibold text-gray-900 text-lg mb-1">
                     Bestätigung erhalten
                   </h3>
-                  <p className="text-gray-600">
+                  <p className="text-gray-700">
                     Nach der Anmeldung erhältst du eine Bestätigungs-E-Mail mit
                     allen wichtigen Informationen.
                   </p>
@@ -258,10 +264,10 @@ export default function AnmeldungPage() {
                   4
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-1">
+                  <h3 className="font-semibold text-gray-900 text-lg mb-1">
                     Wir melden uns bei dir
                   </h3>
-                  <p className="text-gray-600">
+                  <p className="text-gray-700">
                     Unser Team kontaktiert dich innerhalb von 24 Stunden, um
                     alles Weitere zu besprechen.
                   </p>
@@ -297,7 +303,8 @@ export default function AnmeldungPage() {
               </svg>
             </AnmeldeButton>
             <p className="mt-6 text-sm opacity-75">
-              Du wirst zu unserem sicheren Anmeldeformular weitergeleitet
+              Du wirst zu unserem Anmeldepartner (Fahrschulmanager)
+              weitergeleitet
             </p>
             <p className="mt-3 text-sm opacity-90 max-w-2xl mx-auto">
               💡 Du hast die Möglichkeit zwischen drei unserer
@@ -312,7 +319,7 @@ export default function AnmeldungPage() {
             </h2>
             <div className="space-y-6">
               <details className="bg-white rounded-lg shadow p-6 group">
-                <summary className="font-semibold text-lg cursor-pointer flex items-center justify-between">
+                <summary className="font-semibold text-gray-900 text-lg cursor-pointer flex items-center justify-between">
                   Ist die Online-Anmeldung verbindlich?
                   <svg
                     className="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform"
@@ -328,7 +335,7 @@ export default function AnmeldungPage() {
                     />
                   </svg>
                 </summary>
-                <p className="text-gray-600 mt-4">
+                <p className="text-gray-700 mt-4">
                   Nein! Mit dem Absenden des Formulars gehst Du keinerlei
                   rechtliche Bindungen ein. Die Daten dienen lediglich der
                   Antragsvorbereitung, damit wir Deine Unterlagen bereits
@@ -338,7 +345,7 @@ export default function AnmeldungPage() {
               </details>
 
               <details className="bg-white rounded-lg shadow p-6 group">
-                <summary className="font-semibold text-lg cursor-pointer flex items-center justify-between">
+                <summary className="font-semibold text-gray-900 text-lg cursor-pointer flex items-center justify-between">
                   Wie schnell kann ich mit dem Führerschein starten?
                   <svg
                     className="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform"
@@ -354,7 +361,7 @@ export default function AnmeldungPage() {
                     />
                   </svg>
                 </summary>
-                <p className="text-gray-600 mt-4">
+                <p className="text-gray-700 mt-4">
                   Bei unseren Intensivkursen kannst du bereits innerhalb von 3
                   Wochen deinen Führerschein machen! Bei regulären Kursen
                   starten wir meist innerhalb von 1-2 Wochen.
@@ -362,7 +369,7 @@ export default function AnmeldungPage() {
               </details>
 
               <details className="bg-white rounded-lg shadow p-6 group">
-                <summary className="font-semibold text-lg cursor-pointer flex items-center justify-between">
+                <summary className="font-semibold text-gray-900 text-lg cursor-pointer flex items-center justify-between">
                   Was passiert nach der Anmeldung?
                   <svg
                     className="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform"
@@ -378,7 +385,7 @@ export default function AnmeldungPage() {
                     />
                   </svg>
                 </summary>
-                <p className="text-gray-600 mt-4">
+                <p className="text-gray-700 mt-4">
                   Nach deiner Online-Anmeldung erhältst du eine
                   Bestätigungs-E-Mail. Unser Team meldet sich dann innerhalb von
                   24 Stunden bei dir, um einen Termin für dein persönliches
@@ -387,7 +394,7 @@ export default function AnmeldungPage() {
               </details>
 
               <details className="bg-white rounded-lg shadow p-6 group">
-                <summary className="font-semibold text-lg cursor-pointer flex items-center justify-between">
+                <summary className="font-semibold text-gray-900 text-lg cursor-pointer flex items-center justify-between">
                   Welche Ausbildungskonzepte gibt es?
                   <svg
                     className="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform"
@@ -403,7 +410,7 @@ export default function AnmeldungPage() {
                     />
                   </svg>
                 </summary>
-                <p className="text-gray-600 mt-4">
+                <p className="text-gray-700 mt-4">
                   Wir bieten drei verschiedene Ausbildungskonzepte an, die auf
                   unterschiedliche Bedürfnisse zugeschnitten sind. Bei Deinem
                   persönlichen Termin beraten wir Dich ausführlich und finden
@@ -413,7 +420,7 @@ export default function AnmeldungPage() {
               </details>
 
               <details className="bg-white rounded-lg shadow p-6 group">
-                <summary className="font-semibold text-lg cursor-pointer flex items-center justify-between">
+                <summary className="font-semibold text-gray-900 text-lg cursor-pointer flex items-center justify-between">
                   Kann ich mich auch vor Ort anmelden?
                   <svg
                     className="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform"
@@ -429,7 +436,7 @@ export default function AnmeldungPage() {
                     />
                   </svg>
                 </summary>
-                <p className="text-gray-600 mt-4">
+                <p className="text-gray-700 mt-4">
                   Ja, natürlich! Komm einfach zu einem unserer Standorte in
                   Zehlendorf, Steglitz oder Lichterfelde vorbei. Die
                   Online-Anmeldung spart Dir aber Zeit und ermöglicht uns, Deine
@@ -442,7 +449,7 @@ export default function AnmeldungPage() {
 
           {/* Kontakt */}
           <div className="mt-12 text-center">
-            <p className="text-gray-600 mb-4">
+            <p className="text-gray-700 mb-4">
               Noch Fragen? Wir helfen dir gerne weiter!
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

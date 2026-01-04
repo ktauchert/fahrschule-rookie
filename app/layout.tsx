@@ -9,7 +9,6 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieBanner } from "@/components/CookieBanner";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
-import { PasswordProtection } from "@/components/PasswordProtection";
 import { sanityClient } from "@/sanity/lib/client";
 import { GET_ALL_LOCATIONS_QUERY } from "@/sanity/groq/locations";
 import { GET_COOKIE_CONSENT_QUERY } from "@/sanity/groq/cookieConsent";
@@ -132,9 +131,6 @@ export default async function RootLayout({
     console.log("Failed to fetch cookie consent settings:", error);
   }
 
-  // Check if we're in preview mode (not production)
-  const isPreview = process.env.NEXT_PUBLIC_PREVIEW_MODE === "true";
-
   return (
     <html lang="de">
       <head>
@@ -143,38 +139,16 @@ export default async function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} antialiased`}
       >
-        {isPreview ? (
-          <PasswordProtection>
-            <Header />
-            <div className="flex-1">{children}</div>
-            <Footer locations={locations} />
+        <Header />
+        <div className="flex-1">{children}</div>
+        <Footer locations={locations} />
 
-            {/* Cookie Consent Banner */}
-            {cookieSettings && <CookieBanner settings={cookieSettings} />}
+        {/* Cookie Consent Banner */}
+        {cookieSettings && <CookieBanner settings={cookieSettings} />}
 
-            {/* Google Analytics - only loads if consent is given */}
-            {cookieSettings?.googleAnalyticsId && (
-              <GoogleAnalytics
-                measurementId={cookieSettings.googleAnalyticsId}
-              />
-            )}
-          </PasswordProtection>
-        ) : (
-          <>
-            <Header />
-            <div className="flex-1">{children}</div>
-            <Footer locations={locations} />
-
-            {/* Cookie Consent Banner */}
-            {cookieSettings && <CookieBanner settings={cookieSettings} />}
-
-            {/* Google Analytics - only loads if consent is given */}
-            {cookieSettings?.googleAnalyticsId && (
-              <GoogleAnalytics
-                measurementId={cookieSettings.googleAnalyticsId}
-              />
-            )}
-          </>
+        {/* Google Analytics - only loads if consent is given */}
+        {cookieSettings?.googleAnalyticsId && (
+          <GoogleAnalytics measurementId={cookieSettings.googleAnalyticsId} />
         )}
       </body>
     </html>

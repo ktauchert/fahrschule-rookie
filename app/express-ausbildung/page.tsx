@@ -191,7 +191,7 @@ export default async function ExpressAusbildungPage() {
               {page.variants.map((variant, index) => (
                 <div
                   key={index}
-                  className={`relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden ${
+                  className={`relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col ${
                     variant.highlight
                       ? "border-4 border-rookie-orange transform md:scale-105"
                       : "border border-gray-200"
@@ -202,7 +202,7 @@ export default async function ExpressAusbildungPage() {
                       Beliebt
                     </div>
                   )}
-                  <div className="p-8">
+                  <div className="p-8 flex-1">
                     {variant.icon && (
                       <div className="text-5xl mb-4">{variant.icon}</div>
                     )}

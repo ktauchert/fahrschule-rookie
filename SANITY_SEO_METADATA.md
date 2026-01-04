@@ -35,7 +35,7 @@ https://fahrschule-rookie.de
 ### **Description**
 
 ```
-Express-Führerschein in 3 Wochen! Deine Fahrschule in Berlin Zehlendorf, Steglitz & Lichterfelde. Moderne Ausbildung mit E-Autos, Ferienfahrschule & persönliche Betreuung.
+Express-Führerschein in 3 Wochen! Deine Fahrschule in Berlin Zehlendorf, Steglitz & Lichterfelde. Moderne Ausbildung mit neuesten Fahrzeugen, Ferienfahrschule & persönliche Betreuung.
 ```
 
 **Länge:** 158 Zeichen ✅ (optimal: 150-160)
@@ -58,7 +58,6 @@ Fahrschule Berlin Südwest
 Autoführerschein Express
 Motorradführerschein Berlin
 Führerschein Klasse B Express
-E-Auto Fahrschule
 Moderne Fahrschule Berlin
 ```
 
@@ -85,7 +84,7 @@ Fahrschule Rookie Zehlendorf | Express-Führerschein in 3 Wochen
 #### SEO Meta Description
 
 ```
-Dein Führerschein in Rekordzeit! Express-Fahrschule in Zehlendorf, Steglitz & Lichterfelde. Moderne E-Autos, erfahrene Fahrlehrer & flexible Ferienfahrschule. Jetzt starten!
+Dein Führerschein in Rekordzeit! Express-Fahrschule in Zehlendorf, Steglitz & Lichterfelde. Moderne Fahrzeuge, erfahrene Fahrlehrer & flexible Ferienfahrschule. Jetzt starten!
 ```
 
 ---
@@ -117,7 +116,7 @@ Führerschein Klasse B Express | 3 Wochen Intensivkurs Zehlendorf
 #### SEO Meta Description
 
 ```
-Führerschein Klasse B in nur 3 Wochen! Express-Intensivkurs in Zehlendorf. Moderne E-Autos, flexible Fahrstunden, persönliche Betreuung. Jetzt Express-Kurs buchen!
+Führerschein Klasse B in nur 3 Wochen! Express-Intensivkurs in Zehlendorf. Moderne Fahrzeuge, flexible Fahrstunden, persönliche Betreuung. Jetzt Express-Kurs buchen!
 ```
 
 ---
@@ -133,7 +132,7 @@ Führerschein Klasse B in nur 3 Wochen! Express-Intensivkurs in Zehlendorf. Mode
 #### SEO Meta Description
 
 ```
-Moderne Fahrschule in Zehlendorf, Steglitz & Lichterfelde. Erfahrene Fahrlehrer, Express-Kurse & E-Autos. Lerne uns kennen und starte deine Führerschein-Ausbildung!
+Moderne Fahrschule in Zehlendorf, Steglitz & Lichterfelde. Erfahrene Fahrlehrer, Express-Kurse & moderne Fahrzeuge. Lerne uns kennen und starte deine Führerschein-Ausbildung!
 ```
 
 ---
@@ -206,7 +205,7 @@ Immer wieder betonen:
 2. 📍 **Zehlendorf + Umgebung** → Lokale Relevanz
 3. 🎓 **Moderne Ausbildung** → Qualität
 4. 🌴 **Ferienfahrschule** → Flexibilität
-5. 🔋 **E-Autos** → Modernität
+5. � **Neueste Fahrzeuge** → Modernität
 
 ---
 
@@ -221,7 +220,7 @@ Führerschein in 3 Wochen! 🚗 Express-Fahrschule in Zehlendorf
 ### **Open Graph Description**
 
 ```
-Deine Express-Fahrschule in Berlin Zehlendorf! Moderne Ausbildung mit E-Autos, Ferienfahrschule & persönliche Betreuung. Jetzt starten! 🎯
+Deine Express-Fahrschule in Berlin Zehlendorf! Moderne Ausbildung mit neuesten Fahrzeugen, Ferienfahrschule & persönliche Betreuung. Jetzt starten! 🎯
 ```
 
 ---
@@ -253,7 +252,7 @@ Deine Express-Fahrschule in Berlin Zehlendorf! Moderne Ausbildung mit E-Autos, F
 2. **Zehlendorf** in jedem Text erwähnen
 3. **3 Wochen** als konkreter Zeitrahmen
 4. **Ferienfahrschule** als Sommer-USP
-5. **E-Autos** als Modernisierungs-USP
+5. **Moderne Fahrzeuge** als Modernisierungs-USP
 
 ---
 

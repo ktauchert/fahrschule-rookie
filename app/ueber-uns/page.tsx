@@ -4,7 +4,7 @@ import { AnmeldeButton } from "@/components/AnmeldeButton";
 export const metadata: Metadata = {
   title: "Über uns",
   description:
-    "Lerne die Fahrschule Rookie kennen: Modernes Team, moderne Fahrzeuge und ein Ausbildungskonzept, das Spaß macht. Automatik-Ausbildung, Elektromobilität und digitale Services.",
+    "Lerne die Fahrschule Rookie kennen: Modernes Team, moderne Fahrzeuge und ein Ausbildungskonzept, das Spaß macht. Automatik-Ausbildung, moderne Technik und digitale Services.",
   openGraph: {
     title: "Über uns | Fahrschule Rookie",
     description:
@@ -86,24 +86,23 @@ export default function UeberUnsPage() {
               </div>
             </div>
 
-            {/* Elektromobilität */}
-            <div className="bg-gradient-to-br from-green-50 to-white rounded-2xl p-8 shadow-lg border border-green-100">
-              <div className="w-14 h-14 bg-green-600 text-white rounded-full flex items-center justify-center text-2xl mb-4">
-                🔋
+            {/* Moderne Technik */}
+            <div className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg border border-blue-100">
+              <div className="w-14 h-14 bg-rookie-blue text-white rounded-full flex items-center justify-center text-2xl mb-4">
+                ⚡
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-3">
-                Elektromobilität & Umwelt
+                Modern und schnell
               </h3>
               <p className="text-gray-700 leading-relaxed mb-4">
-                Ebenso im Vordergrund steht die Verträglichkeit unserer
-                Tätigkeit mit umweltpolitischen Vorgaben. Unsere Fahrzeugflotte
-                wird Stück für Stück durch Hybrid- bzw. Elektrofahrzeuge
-                ersetzt.
+                Unser Fuhrpark verfügt immer über alle aktuellen technischen
+                Standards. Modernste Fahrzeugtechnik für eine zeitgemäße und
+                sichere Ausbildung.
               </p>
-              <div className="bg-white rounded-lg p-4 border border-green-200">
+              <div className="bg-white rounded-lg p-4 border border-blue-200">
                 <p className="text-sm text-gray-600">
-                  <strong className="text-green-600">♻️ Nachhaltigkeit</strong>{" "}
-                  – Alternative Antriebe für eine grünere Zukunft
+                  <strong className="text-rookie-blue">⚡ Innovation</strong> –
+                  Neueste Technik für beste Ausbildungsqualität
                 </p>
               </div>
             </div>

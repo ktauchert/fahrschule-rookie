@@ -5,7 +5,11 @@ import { GET_ALL_LOCATIONS_QUERY } from "@/sanity/groq/locations";
 import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
 import { ModuleRenderer } from "@/components/ModuleRenderer";
 import { HeroCtaModule } from "@/components/modules/HeroCtaModule";
-import type { PageData, LicenseClass, LocationTeaser } from "@/sanity/types/modules";
+import type {
+  PageData,
+  LicenseClass,
+  LocationTeaser,
+} from "@/sanity/types/modules";
 import { Metadata } from "next";
 
 /**
@@ -34,14 +38,14 @@ export async function generateMetadata(): Promise<Metadata> {
         "Fahrschule Rookie - Dein Führerschein in Berlin",
       description:
         homePageData?.seo?.metaDescription ||
-        "Moderne Fahrschule in Berlin Zehlendorf, Steglitz & Lichterfelde. Express-Kurse, E-Autos und persönliche Betreuung.",
+        "Moderne Fahrschule in Berlin Zehlendorf, Steglitz & Lichterfelde. Express-Kurse, moderne Fahrzeuge und persönliche Betreuung.",
     };
   } catch (error) {
     console.error("Error fetching homepage metadata:", error);
     return {
       title: "Fahrschule Rookie - Dein Führerschein in Berlin",
       description:
-        "Moderne Fahrschule in Berlin Zehlendorf, Steglitz & Lichterfelde. Express-Kurse, E-Autos und persönliche Betreuung.",
+        "Moderne Fahrschule in Berlin Zehlendorf, Steglitz & Lichterfelde. Express-Kurse, moderne Fahrzeuge und persönliche Betreuung.",
     };
   }
 }

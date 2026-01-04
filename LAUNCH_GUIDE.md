@@ -280,7 +280,7 @@ Use `TESTING_CHECKLIST.md`:
 - Fahrschule Steglitz
 - Fahrschule Lichterfelde
 - Express Führerschein Berlin
-- E-Auto Fahrschule
+- Moderne Fahrschule Berlin
 
 ## ✨ Launch Checklist
 

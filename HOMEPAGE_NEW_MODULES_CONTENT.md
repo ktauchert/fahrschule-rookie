@@ -42,9 +42,9 @@ Moderne Fahrausbildung für die Zukunft – mit Qualität, Innovation und persö
 
 #### Feature 2
 
-- **Icon:** `leaf` (🌱)
-- **Titel:** Umweltfreundlich
-- **Beschreibung:** Wir setzen auf Hybrid- und Elektrofahrzeuge. Unser Fuhrpark wird kontinuierlich mit umweltfreundlichen Antrieben modernisiert.
+- **Icon:** `zap` (⚡)
+- **Titel:** Modern und schnell
+- **Beschreibung:** Neueste Fahrzeugflotte mit modernster Technik. Unsere Fahrzeuge verfügen immer über alle aktuellen technischen Standards.
 
 #### Feature 3
 
@@ -54,7 +54,7 @@ Moderne Fahrausbildung für die Zukunft – mit Qualität, Innovation und persö
 
 #### Feature 4
 
-- **Icon:** `zap` (⚡)
+- **Icon:** `clock` (⏰)
 - **Titel:** Schneller Theorieunterricht
 - **Beschreibung:** 14 Theoriethemen in nur 7 Tagen! Damit Du in kürzester Zeit die Theorie abschließen kannst und schnell ans Steuer kommst.
 
