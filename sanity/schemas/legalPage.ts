@@ -28,6 +28,7 @@ export default defineType({
       rows: 3,
       description:
         "SEO description for search engines (150-160 characters recommended)",
+      validation: (Rule) => Rule.max(160),
     },
     {
       name: "content",

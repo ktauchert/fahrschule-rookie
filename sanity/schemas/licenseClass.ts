@@ -175,7 +175,8 @@ export const licenseClass = defineType({
           name: "metaTitle",
           title: "Meta Title",
           type: "string",
-          validation: (Rule) => Rule.max(60),
+          description: "Titel für Suchmaschinen (50-70 Zeichen)",
+          validation: (Rule) => Rule.max(70),
         },
         {
           name: "metaDescription",

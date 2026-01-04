@@ -78,10 +78,10 @@ index, follow
 #### SEO Meta Title
 
 ```
-Fahrschule Zehlendorf | Express-Führerschein in 3 Wochen | Rookie
+Fahrschule Zehlendorf | Express-Führerschein in 3 Wochen
 ```
 
-**Länge:** 66 Zeichen ✅
+**Länge:** 58 Zeichen ✅
 
 #### SEO Meta Description
 
