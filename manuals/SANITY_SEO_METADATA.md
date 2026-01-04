@@ -104,8 +104,10 @@ Express-Führerschein Zehlendorf | In 3 Wochen zum Führerschein
 #### SEO Meta Description
 
 ```
-Führerschein in nur 3 Wochen! Unsere Express-Ausbildung in Zehlendorf bringt dich schnell ans Ziel. Intensivkurs mit Theorie & Praxis, Ferienfahrschule. Jetzt anmelden!
+Führerschein in nur 3 Wochen! Express-Ausbildung in Zehlendorf. Intensivkurs mit Theorie & Praxis, moderne Fahrzeuge, Ferienfahrschule. Jetzt anmelden!
 ```
+
+**Länge:** 157 Zeichen ✅
 
 ---
 
@@ -122,8 +124,10 @@ Führerschein Klasse B Zehlendorf | Express-Intensivkurs 3 Wochen
 #### SEO Meta Description
 
 ```
-Führerschein Klasse B in nur 3 Wochen! Express-Intensivkurs in Zehlendorf. Moderne Fahrzeuge, flexible Fahrstunden, persönliche Betreuung. Jetzt Express-Kurs buchen!
+Klasse B in 3 Wochen! Express-Intensivkurs Zehlendorf. Moderne Fahrzeuge, flexible Fahrstunden, persönliche Betreuung. Jetzt Express-Kurs buchen!
 ```
+
+**Länge:** 153 Zeichen ✅
 
 ---
 

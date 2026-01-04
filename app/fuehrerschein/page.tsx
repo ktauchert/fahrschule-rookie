@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { sanityClient } from "@/sanity/lib/client";
 import { GET_ALL_LICENSE_CLASSES_QUERY } from "@/sanity/groq/licenseClasses";
+import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
 
 /**
  * License Class Overview Page
@@ -30,8 +31,8 @@ export const metadata: Metadata = {
     "Übersicht aller Führerscheinklassen bei Fahrschule Rookie: PKW, Motorrad, Anhänger und mehr. Finde deine passende Führerscheinklasse in Berlin.",
 };
 
-// Revalidate every hour
-export const revalidate = 3600;
+// Use global revalidate time
+export const revalidate = SANITY_REVALIDATE_TIME;
 
 export default async function FuehrerscheinPage() {
   // Fetch all license classes
@@ -41,7 +42,7 @@ export default async function FuehrerscheinPage() {
     {
       next: {
         tags: ["licenseClass"],
-        revalidate: 3600,
+        revalidate: SANITY_REVALIDATE_TIME,
       },
     }
   );

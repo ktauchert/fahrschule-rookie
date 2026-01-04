@@ -4,10 +4,9 @@
  */
 
 // Revalidation time in seconds
-// Development: 10 seconds for faster content updates
-// Production: 3600 seconds (1 hour) for better performance
-export const SANITY_REVALIDATE_TIME =
-  process.env.NODE_ENV === "development" ? 10 : 3600;
+// Current: 10 seconds for active development/content updates
+// Later: Increase to 600 (10 min) → 3600 (60 min) for production
+export const SANITY_REVALIDATE_TIME = 10;
 
 /**
  * Default fetch options for Sanity queries

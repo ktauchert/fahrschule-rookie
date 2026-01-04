@@ -54,7 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // Production mode: Use real metadata
   const metadata = (await fetchMetadata(
     {},
-    { next: { tags: ["site-metadata"], revalidate: 10 } }
+    { next: { tags: ["site-metadata"], revalidate: SANITY_REVALIDATE_TIME } }
   )) as SiteMetadata;
 
   const title =

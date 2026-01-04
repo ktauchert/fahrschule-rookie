@@ -51,7 +51,7 @@ export function generatePageMetadata(
   const baseTitle =
     pageSEO.metaTitle || globalMeta?.title || "Fahrschule Rookie Berlin";
   const title = hasCustomTitle ? baseTitle : baseTitle;
-  
+
   const description =
     pageSEO.metaDescription ||
     globalMeta?.description ||

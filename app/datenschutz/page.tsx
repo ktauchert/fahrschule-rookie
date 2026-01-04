@@ -4,12 +4,13 @@ import { sanityClient } from "@/sanity/lib/client";
 import { legalPageQuery } from "@/sanity/groq/legalPage";
 import LegalPageContent from "@/components/LegalPageContent";
 import type { LegalPage } from "@/sanity/types/legalPage";
+import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await sanityClient.fetch<LegalPage>(
     legalPageQuery,
     { slug: "datenschutz" },
-    { next: { tags: ["legalPage"], revalidate: 3600 } }
+    { next: { tags: ["legalPage"], revalidate: SANITY_REVALIDATE_TIME } }
   );
 
   if (!page) {
@@ -37,7 +38,7 @@ export default async function DatenschutzPage() {
   const page = await sanityClient.fetch<LegalPage>(
     legalPageQuery,
     { slug: "datenschutz" },
-    { next: { tags: ["legalPage"], revalidate: 3600 } }
+    { next: { tags: ["legalPage"], revalidate: SANITY_REVALIDATE_TIME } }
   );
 
   if (!page) {

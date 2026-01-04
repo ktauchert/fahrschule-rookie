@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { sanityClient } from "@/sanity/lib/client";
+import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://fahrschule-rookie.de";
@@ -22,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const data = await sanityClient.fetch<{
       licenseClasses: Array<{ slug: string; _updatedAt: string }>;
       promoPages: Array<{ slug: string; _updatedAt: string }>;
-    }>(SITEMAP_QUERY, {}, { next: { revalidate: 3600 } });
+    }>(SITEMAP_QUERY, {}, { next: { revalidate: SANITY_REVALIDATE_TIME } });
 
     const { licenseClasses, promoPages } = data;
 
