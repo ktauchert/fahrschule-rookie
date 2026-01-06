@@ -3,7 +3,7 @@ import { sanityClient } from "@/sanity/lib/client";
 import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://fahrschule-rookie.de";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.fahrschule-rookie.de";
 
 // GROQ Query für alle öffentlichen Seiten
 const SITEMAP_QUERY = `{

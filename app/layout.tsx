@@ -64,7 +64,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadata?.description ||
     "Dein Führerschein in 3 Wochen! Express-Ausbildung & Ferienfahrschule in Berlin Zehlendorf, Lichterfelde & Steglitz. Jetzt anmelden für Auto & Motorrad.";
   const siteName = metadata?.siteName || "Fahrschule Rookie";
-  const canonicalUrl = metadata?.canonicalUrl || "https://fahrschule-rookie.de";
+  const canonicalUrl = metadata?.canonicalUrl || "https://www.fahrschule-rookie.de";
 
   return {
     title: title, // Kein template - Seiten haben volle Kontrolle über ihren Titel
