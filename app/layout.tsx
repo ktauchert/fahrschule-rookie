@@ -95,7 +95,7 @@ export async function generateMetadata(): Promise<Metadata> {
         { url: "/favicon.ico", sizes: "any" },
         { url: "/icon.jpg", type: "image/jpeg" },
       ],
-      apple: metadata?.appleTouchIcon?.asset?.url || "/icon.jpg",
+      apple: metadata?.appleTouchIcon?.asset?.url || "/apple-touch-icon.png",
     },
     // Wichtig für lokale Suche:
     alternates: {
