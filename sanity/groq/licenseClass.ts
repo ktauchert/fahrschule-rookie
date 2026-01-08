@@ -28,7 +28,19 @@ export const GET_LICENSE_CLASS_QUERY = `
     description,
     seo {
       metaTitle,
-      metaDescription
+      metaDescription,
+      ogImage {
+        asset-> {
+          url,
+          metadata {
+            dimensions {
+              width,
+              height
+            }
+          }
+        },
+        alt
+      }
     }
   }
 `;

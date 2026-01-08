@@ -27,6 +27,18 @@ interface LicenseClass {
   seo?: {
     metaTitle?: string;
     metaDescription?: string;
+    ogImage?: {
+      asset?: {
+        url: string;
+        metadata?: {
+          dimensions?: {
+            width?: number;
+            height?: number;
+          };
+        };
+      };
+      alt?: string;
+    };
   };
 }
 
@@ -63,20 +75,39 @@ export async function generateMetadata({
     redirect("/");
   }
 
+  const metaTitle =
+    licenseClass.seo?.metaTitle ||
+    `${licenseClass.title} | Fahrschule Rookie`;
+  const metaDescription =
+    licenseClass.seo?.metaDescription ||
+    licenseClass.shortDescription ||
+    `${licenseClass.title} bei Fahrschule Rookie Berlin. Professionelle Ausbildung mit erfahrenen Fahrlehrern.`;
+
   return {
-    title:
-      licenseClass.seo?.metaTitle ||
-      `${licenseClass.title} | Fahrschule Rookie`,
-    description:
-      licenseClass.seo?.metaDescription ||
-      licenseClass.shortDescription ||
-      `${licenseClass.title} bei Fahrschule Rookie Berlin. Professionelle Ausbildung mit erfahrenen Fahrlehrern.`,
+    title: metaTitle,
+    description: metaDescription,
     openGraph: {
-      title: licenseClass.seo?.metaTitle || licenseClass.title,
-      description:
-        licenseClass.seo?.metaDescription || licenseClass.shortDescription,
+      title: metaTitle,
+      description: metaDescription,
       locale: "de_DE",
       type: "website",
+      // Verwende seitenspezifisches OG-Bild, falls vorhanden
+      images: licenseClass.seo?.ogImage?.asset?.url
+        ? [
+            {
+              url: licenseClass.seo.ogImage.asset.url,
+              width:
+                licenseClass.seo.ogImage.asset.metadata?.dimensions?.width ||
+                1200,
+              height:
+                licenseClass.seo.ogImage.asset.metadata?.dimensions?.height ||
+                630,
+              alt:
+                licenseClass.seo.ogImage.alt ||
+                `${licenseClass.title} - Fahrschule Rookie`,
+            },
+          ]
+        : [],
     },
     alternates: {
       canonical: `https://fahrschule-rookie.de/fuehrerschein/${slug}`,

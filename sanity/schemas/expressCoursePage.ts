@@ -219,6 +219,24 @@ export default defineType({
           rows: 3,
           validation: (Rule) => Rule.max(160),
         },
+        {
+          name: "ogImage",
+          title: "Open Graph Image",
+          type: "image",
+          description:
+            "Spezifisches OG-Bild für die Express-Seite (1200x630px). Falls leer, wird das globale OG-Bild verwendet.",
+          options: {
+            hotspot: true,
+          },
+          fields: [
+            {
+              name: "alt",
+              title: "Alt Text",
+              type: "string",
+              description: "Beschreibung des Bildes für Barrierefreiheit",
+            },
+          ],
+        },
       ],
     }),
   ],
