@@ -45,6 +45,9 @@ export function ValuesModule({
 }: ValuesModuleProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const imageUrl = image?.asset
     ? urlFor(image.asset).width(800).height(1000).url()
@@ -55,9 +58,13 @@ export function ValuesModule({
       <div className="container mx-auto px-4 md:px-6 max-w-7xl">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={
+            prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }
+          }
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          transition={
+            prefersReducedMotion ? { duration: 0 } : { duration: 0.6 }
+          }
           className="text-center mb-12 md:mb-16"
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-rookie-dark mb-4">
@@ -79,13 +86,21 @@ export function ValuesModule({
           {/* Image Column */}
           {imageUrl && (
             <motion.div
-              initial={{ opacity: 0, x: imagePosition === "left" ? -50 : 50 }}
-              animate={
-                isInView
+              initial={
+                prefersReducedMotion
                   ? { opacity: 1, x: 0 }
                   : { opacity: 0, x: imagePosition === "left" ? -50 : 50 }
               }
-              transition={{ duration: 0.8 }}
+              animate={
+                isInView
+                  ? { opacity: 1, x: 0 }
+                  : prefersReducedMotion
+                    ? { opacity: 1, x: 0 }
+                    : { opacity: 0, x: imagePosition === "left" ? -50 : 50 }
+              }
+              transition={
+                prefersReducedMotion ? { duration: 0 } : { duration: 0.8 }
+              }
               className={`relative ${imagePosition === "right" ? "lg:order-2" : ""}`}
             >
               <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
@@ -104,22 +119,40 @@ export function ValuesModule({
 
           {/* Values Column */}
           <motion.div
-            initial={{ opacity: 0, x: imagePosition === "left" ? 50 : -50 }}
-            animate={
-              isInView
+            initial={
+              prefersReducedMotion
                 ? { opacity: 1, x: 0 }
                 : { opacity: 0, x: imagePosition === "left" ? 50 : -50 }
             }
-            transition={{ duration: 0.8, delay: 0.2 }}
+            animate={
+              isInView
+                ? { opacity: 1, x: 0 }
+                : prefersReducedMotion
+                  ? { opacity: 1, x: 0 }
+                  : { opacity: 0, x: imagePosition === "left" ? 50 : -50 }
+            }
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.8, delay: 0.2 }
+            }
             className={imagePosition === "right" ? "lg:order-1" : ""}
           >
             <div className="space-y-8">
               {values.map((value, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 20 }
+                  }
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { duration: 0.6, delay: 0.3 + index * 0.1 }
+                  }
                   className="relative pl-8 border-l-4 border-rookie-blue"
                 >
                   {/* Number Badge */}
@@ -140,9 +173,17 @@ export function ValuesModule({
             {/* CTA Button */}
             {ctaButton?.text && ctaButton?.link && (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 20 }
+                }
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.5 + values.length * 0.1 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.6, delay: 0.5 + values.length * 0.1 }
+                }
                 className="mt-10"
               >
                 <Link

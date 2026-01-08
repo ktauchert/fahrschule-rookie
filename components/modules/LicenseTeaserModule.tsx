@@ -37,6 +37,9 @@ export function LicenseTeaserModule({
 }: LicenseTeaserModuleProps) {
   const ref = React.useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (classes.length === 0) {
     return null;
@@ -67,13 +70,27 @@ export function LicenseTeaserModule({
           {classes.map((licenseClass, index) => (
             <motion.div
               key={licenseClass._id}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.1,
-                ease: "easeOut",
-              }}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 30 }
+              }
+              animate={
+                isInView
+                  ? { opacity: 1, y: 0 }
+                  : prefersReducedMotion
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 30 }
+              }
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : {
+                      duration: 0.5,
+                      delay: index * 0.1,
+                      ease: "easeOut",
+                    }
+              }
             >
               <Link
                 href={`/fuehrerschein/${licenseClass.slug}`}

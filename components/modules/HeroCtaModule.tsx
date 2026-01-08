@@ -33,6 +33,10 @@ export function HeroCtaModule({
   ctaLink = "#",
   backgroundImage,
 }: HeroCtaModuleProps) {
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const imageUrl = backgroundImage?.asset
     ? urlFor(backgroundImage).width(1920).height(1080).quality(85).url()
     : null;
@@ -58,9 +62,15 @@ export function HeroCtaModule({
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 md:px-6 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={
+            prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }
+          }
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 0.8, ease: "easeOut" }
+          }
         >
           {/* Headline */}
           {headline && (

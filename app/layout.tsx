@@ -64,7 +64,8 @@ export async function generateMetadata(): Promise<Metadata> {
     metadata?.description ||
     "Dein Führerschein in 3 Wochen! Express-Ausbildung & Ferienfahrschule in Berlin Zehlendorf, Lichterfelde & Steglitz. Jetzt anmelden für Auto & Motorrad.";
   const siteName = metadata?.siteName || "Fahrschule Rookie";
-  const canonicalUrl = metadata?.canonicalUrl || "https://www.fahrschule-rookie.de";
+  const canonicalUrl =
+    metadata?.canonicalUrl || "https://www.fahrschule-rookie.de";
 
   return {
     title: title, // Kein template - Seiten haben volle Kontrolle über ihren Titel
@@ -141,7 +142,9 @@ export default async function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} antialiased`}
       >
         <Header />
-        <div className="flex-1">{children}</div>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
         <Footer locations={locations} />
 
         {/* Cookie Consent Banner */}

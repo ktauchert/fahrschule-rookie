@@ -66,6 +66,9 @@ export function LocationsModule({
   const ref = React.useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [activeTooltip, setActiveTooltip] = React.useState<string | null>(null);
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (locations.length === 0) {
     return null;
@@ -106,15 +109,27 @@ export function LocationsModule({
             return (
               <motion.div
                 key={location._id}
-                initial={{ opacity: 0, y: 30 }}
-                animate={
-                  isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 30 }
                 }
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.1,
-                  ease: "easeOut",
-                }}
+                animate={
+                  isInView
+                    ? { opacity: 1, y: 0 }
+                    : prefersReducedMotion
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 30 }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        duration: 0.5,
+                        delay: index * 0.1,
+                        ease: "easeOut",
+                      }
+                }
                 className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300"
               >
                 {/* Location Image */}

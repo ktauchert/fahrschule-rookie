@@ -103,12 +103,12 @@ export function Footer({ locations: propLocations }: FooterProps) {
               </span>
             </Link>
             <p className="text-gray-400 mb-4 leading-relaxed">
-              Dein Express-Weg zum Führerschein! Modern, schnell und elektrisch
-              in Berlin.
+              Dein Express-Weg zum Führerschein! Modern und schnell in
+              Berlin-Zehlendorf.
             </p>
             <div className="flex gap-4">
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/fahrschule.rookieferienfahrschule"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 bg-white/10 hover:bg-rookie-blue rounded-full flex items-center justify-center transition-colors"
@@ -123,7 +123,7 @@ export function Footer({ locations: propLocations }: FooterProps) {
                 </svg>
               </a>
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/fahrschulerookie"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 bg-white/10 hover:bg-rookie-blue rounded-full flex items-center justify-center transition-colors"

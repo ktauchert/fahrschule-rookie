@@ -60,6 +60,9 @@ export function ContactQuickInfoModule({
 }: ContactQuickInfoModuleProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Find online booking method if highlighting is enabled
   const onlineMethod = showOnlineBookingHighlight
@@ -77,9 +80,13 @@ export function ContactQuickInfoModule({
       <div className="container mx-auto px-4 md:px-6 max-w-6xl">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={
+            prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }
+          }
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          transition={
+            prefersReducedMotion ? { duration: 0 } : { duration: 0.6 }
+          }
           className="text-center mb-12"
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white mb-4">
@@ -95,9 +102,17 @@ export function ContactQuickInfoModule({
         {/* Online Booking Highlight (if enabled) */}
         {onlineMethod && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={
+              prefersReducedMotion
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: 30 }
+            }
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.6, delay: 0.2 }
+            }
             className="mb-10"
           >
             <Link
@@ -138,12 +153,20 @@ export function ContactQuickInfoModule({
               <motion.a
                 key={index}
                 href={getContactLink(method)}
-                initial={{ opacity: 0, y: 30 }}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 30 }
+                }
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{
-                  duration: 0.6,
-                  delay: 0.3 + index * 0.1,
-                }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        duration: 0.6,
+                        delay: 0.3 + index * 0.1,
+                      }
+                }
                 className="bg-white/10 backdrop-blur-sm text-white rounded-2xl p-6 md:p-8 hover:bg-white/20 transition-all duration-300 border border-white/20 hover:border-white/40 group"
               >
                 <div className="flex items-start gap-4">
@@ -174,9 +197,13 @@ export function ContactQuickInfoModule({
 
         {/* Note about appointment */}
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.6 }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 0.6, delay: 0.6 }
+          }
           className="text-center mt-10"
         >
           <p className="text-white/80 text-sm md:text-base">
