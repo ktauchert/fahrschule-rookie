@@ -36,6 +36,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 1.0,
       },
       {
+        url: `${BASE_URL}/fahrschule-zehlendorf`,
+        lastModified: new Date(),
+        changeFrequency: "monthly",
+        priority: 0.9,
+      },
+      {
         url: `${BASE_URL}/anmeldung`,
         lastModified: new Date(),
         changeFrequency: "monthly",
@@ -49,12 +55,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       },
       {
         url: `${BASE_URL}/express-ausbildung`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-      },
-      {
-        url: `${BASE_URL}/fahrschule-zehlendorf`,
         lastModified: new Date(),
         changeFrequency: "monthly",
         priority: 0.8,
@@ -98,7 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: new Date(license._updatedAt),
         changeFrequency: "monthly" as const,
         priority: 0.8,
-      })
+      }),
     );
 
     // Aktionsseiten
