@@ -54,6 +54,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
       },
       {
+        url: `${BASE_URL}/fahrschule-zehlendorf`,
+        lastModified: new Date(),
+        changeFrequency: "monthly",
+        priority: 0.8,
+      },
+      {
         url: `${BASE_URL}/ueber-uns`,
         lastModified: new Date(),
         changeFrequency: "monthly",
