@@ -72,6 +72,7 @@ export function Footer({ locations: propLocations }: FooterProps) {
   const quickLinks = [
     { label: "Führerscheinklassen", href: "/fuehrerschein" },
     { label: "Express Ausbildung", href: "/express-ausbildung" },
+    { label: "Fahrschule Zehlendorf", href: "/fahrschule-zehlendorf" },
     { label: "Anmeldung", href: "/anmeldung" },
     { label: "Über uns", href: "/ueber-uns" },
   ];
