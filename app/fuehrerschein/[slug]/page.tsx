@@ -64,7 +64,7 @@ export async function generateMetadata({
           tags: [`licenseClass:${slug}`],
           revalidate: SANITY_REVALIDATE_TIME,
         },
-      }
+      },
     );
   } catch (error) {
     console.error("Failed to fetch license class for metadata:", error);
@@ -76,8 +76,7 @@ export async function generateMetadata({
   }
 
   const metaTitle =
-    licenseClass.seo?.metaTitle ||
-    `${licenseClass.title} | Fahrschule Rookie`;
+    licenseClass.seo?.metaTitle || `${licenseClass.title} | Fahrschule Rookie`;
   const metaDescription =
     licenseClass.seo?.metaDescription ||
     licenseClass.shortDescription ||
@@ -131,7 +130,7 @@ export default async function FuehrerscheinPage({
           tags: [`licenseClass:${slug}`],
           revalidate: SANITY_REVALIDATE_TIME,
         },
-      }
+      },
     );
   } catch (error) {
     console.error("Failed to fetch license class:", error);

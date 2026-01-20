@@ -34,6 +34,7 @@ Das System verwendet eine **Fallback-Hierarchie**:
 6. **Publish** klicken
 
 ### Verwendete Seiten:
+
 - Homepage
 - Über Uns
 - Anmeldung
@@ -117,9 +118,9 @@ seo: {
           height: number;
         }
       }
-    };
+    }
     alt: string;
-  };
+  }
 }
 ```
 
@@ -153,7 +154,7 @@ Beispiel aus `licenseClass` Page:
 ```typescript
 export async function generateMetadata({ params }): Promise<Metadata> {
   const licenseClass = await fetchData(params.slug);
-  
+
   return {
     title: licenseClass.seo?.metaTitle || licenseClass.title,
     description: licenseClass.seo?.metaDescription,
@@ -164,12 +165,18 @@ export async function generateMetadata({ params }): Promise<Metadata> {
       type: "website",
       // Seitenspezifisches OG-Bild, falls vorhanden
       images: licenseClass.seo?.ogImage?.asset?.url
-        ? [{
-            url: licenseClass.seo.ogImage.asset.url,
-            width: licenseClass.seo.ogImage.asset.metadata?.dimensions?.width || 1200,
-            height: licenseClass.seo.ogImage.asset.metadata?.dimensions?.height || 630,
-            alt: licenseClass.seo.ogImage.alt || licenseClass.title,
-          }]
+        ? [
+            {
+              url: licenseClass.seo.ogImage.asset.url,
+              width:
+                licenseClass.seo.ogImage.asset.metadata?.dimensions?.width ||
+                1200,
+              height:
+                licenseClass.seo.ogImage.asset.metadata?.dimensions?.height ||
+                630,
+              alt: licenseClass.seo.ogImage.alt || licenseClass.title,
+            },
+          ]
         : [], // Falls leer, greift das globale OG-Bild aus layout.tsx
     },
   };
@@ -234,7 +241,10 @@ Inspiziere den HTML `<head>` auf deiner Seite:
 <meta property="og:image" content="https://cdn.sanity.io/.../image.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Führerschein Klasse B - Fahrschule Rookie" />
+<meta
+  property="og:image:alt"
+  content="Führerschein Klasse B - Fahrschule Rookie"
+/>
 ```
 
 ---
@@ -259,7 +269,6 @@ Inspiziere den HTML `<head>` auf deiner Seite:
 1. **Seitenspezifische Seite** (z.B. `/fuehrerschein/klasse-b`):
    - Prüft `licenseClass.seo.ogImage`
    - Falls leer → Greift auf das **globale OG-Bild** aus `Site Metadata` zurück
-   
 2. **Homepage & andere Seiten:**
    - Verwenden immer das **globale OG-Bild** aus `layout.tsx`
 
@@ -292,6 +301,7 @@ openGraph: {
 Tool: Canva, Figma, Photoshop
 
 **Design:**
+
 ```
 ┌─────────────────────────────────────┐
 │  [Rookie Logo]     1200×630px       │
@@ -326,6 +336,7 @@ https://developers.facebook.com/tools/debug/
 ```
 
 **Erwartetes Ergebnis:**
+
 - Bild wird angezeigt
 - Titel: "Führerschein Klasse B | Fahrschule Rookie"
 - Beschreibung: SEO-Meta-Description
@@ -337,16 +348,19 @@ https://developers.facebook.com/tools/debug/
 ### Problem: Bild wird nicht angezeigt
 
 **Lösung 1:** Cache löschen
+
 - Facebook Debugger: "Scrape Again"
 - LinkedIn: "Post Inspector" nutzen
 
 **Lösung 2:** Bild-URL prüfen
+
 ```typescript
 console.log(licenseClass.seo?.ogImage?.asset?.url);
 // Sollte eine CDN-URL sein: https://cdn.sanity.io/...
 ```
 
 **Lösung 3:** GROQ Query prüfen
+
 ```groq
 // Stelle sicher, dass das Query ogImage holt:
 seo {
@@ -361,6 +375,7 @@ seo {
 **Ursache:** Social Media Plattformen cachen OG-Bilder aggressiv.
 
 **Lösung:**
+
 1. Bild in Sanity ersetzen
 2. Publish
 3. Facebook Debugger: "Scrape Again"
@@ -377,6 +392,7 @@ seo {
 ✅ **Metadata Functions aktualisiert:** Verwenden seitenspezifische OG-Bilder
 
 **Next Steps:**
+
 1. Globales OG-Bild in Sanity hochladen
 2. Wichtigste Seiten mit eigenen OG-Bildern versehen (Klasse B, Express)
 3. Mit Facebook/Bing Debugger testen
