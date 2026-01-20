@@ -82,14 +82,18 @@ export function HeroCtaModule({
         >
           {/* Headline */}
           {headline && (
-            <h1 className={`text-4xl md:text-6xl lg:text-7xl font-bold ${headlineColor} mb-6 leading-tight drop-shadow-lg`}>
+            <h1
+              className={`text-4xl md:text-6xl lg:text-7xl font-bold ${headlineColor} mb-6 leading-tight drop-shadow-lg`}
+            >
               {headline}
             </h1>
           )}
 
           {/* Subheadline */}
           {subheadline && (
-            <p className={`text-xl md:text-2xl ${subheadlineColor} mb-10 max-w-3xl mx-auto leading-relaxed drop-shadow-md`}>
+            <p
+              className={`text-xl md:text-2xl ${subheadlineColor} mb-10 max-w-3xl mx-auto leading-relaxed drop-shadow-md`}
+            >
               {subheadline}
             </p>
           )}

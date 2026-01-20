@@ -5,6 +5,7 @@
 Die neue SEO-Landingpage `/fahrschule-zehlendorf` wurde erstellt, um bei Suchanfragen wie "Fahrschule Zehlendorf" besser gefunden zu werden.
 
 **Technische Details:**
+
 - **URL:** `/fahrschule-zehlendorf`
 - **Slug in Sanity:** `fahrschule-zehlendorf`
 - **Meta Title:** Fahrschule Berlin Zehlendorf – Express-Ausbildung | Rookie
@@ -51,6 +52,7 @@ Die neue SEO-Landingpage `/fahrschule-zehlendorf` wurde erstellt, um bei Suchanf
 **Zweck:** Vertrauen durch echte Kundenbewertungen aufbauen
 
 **Konfiguration:**
+
 - **Headline:** `Warum so viele Schüler Rookie empfehlen`
 - **Headline Tag:** `h2`
 - **Background Color:** `Light Gray`
@@ -76,6 +78,7 @@ Die neue SEO-Landingpage `/fahrschule-zehlendorf` wurde erstellt, um bei Suchanf
 ### Modul 3: Persönliche Betreuung (TextContentModule)
 
 **Konfiguration:**
+
 - **Headline:** `Persönliche Betreuung & erfahrene Fahrlehrer`
 - **Headline Tag:** `h2`
 - **Background Color:** `White`
@@ -96,6 +99,7 @@ Auch Schüler, die mehrere Führerscheine bei Rookie gemacht haben, betonen die 
 ### Modul 4: Organisation & Termine (TextContentModule)
 
 **Konfiguration:**
+
 - **Headline:** `Schnelle Terminvergabe & klare Organisation`
 - **Headline Tag:** `h2`
 - **Background Color:** `Light Gray`
@@ -118,6 +122,7 @@ Einige wünschen sich mehr Struktur, aber der überwiegende Teil lobt die klare 
 **Zweck:** Konkrete Vorteile hervorheben
 
 **Konfiguration:**
+
 - **Headline:** `Moderne Ausbildung – von Theorie bis Praxis`
 - **Subheadline:** (leer lassen)
 - **Background Color:** `White`
@@ -134,6 +139,7 @@ Einige wünschen sich mehr Struktur, aber der überwiegende Teil lobt die klare 
 ### Modul 6: Express-Ausbildung (TextContentModule)
 
 **Konfiguration:**
+
 - **Headline:** `Express-Ausbildung – Schnell & effizient`
 - **Headline Tag:** `h2`
 - **Background Color:** `Light Blue`
@@ -157,6 +163,7 @@ Mit unserer Express-Ausbildung kannst du deinen Führerschein besonders schnell 
 ### Modul 7: Führerscheinklassen (LicenseTeaserModule)
 
 **Konfiguration:**
+
 - **Headline:** `Führerscheinklassen in Zehlendorf`
 - **Description:** `Alle Klassen von Auto bis Motorrad`
 - **Show All Classes:** Nein
@@ -167,6 +174,7 @@ Mit unserer Express-Ausbildung kannst du deinen Führerschein besonders schnell 
 ### Modul 8: Erfolgsquote (TextContentModule)
 
 **Konfiguration:**
+
 - **Headline:** `Hohe Erfolgsquote & positive Prüfungserfahrungen`
 - **Headline Tag:** `h2`
 - **Background Color:** `White`
@@ -190,6 +198,7 @@ Viele Fahrschüler berichten, dass sie ihre Prüfung direkt beim ersten Versuch 
 ### Modul 9: Standort Zehlendorf (ContactQuickInfoModule)
 
 **Konfiguration:**
+
 - **Headline:** `Dein Standort in Berlin Zehlendorf`
 - **Subheadline:** `Sehr gut erreichbar aus Zehlendorf, Steglitz, Lichterfelde, Teltow und Kleinmachnow`
 - **Background Color:** `Blue`
@@ -216,6 +225,7 @@ Viele Fahrschüler berichten, dass sie ihre Prüfung direkt beim ersten Versuch 
 ### Modul 10: Adresse & Bild (TextContentModule)
 
 **Konfiguration:**
+
 - **Headline:** (leer lassen oder "Unser Standort")
 - **Background Color:** `Light Gray`
 - **Max Width:** `Medium`
@@ -225,11 +235,11 @@ Viele Fahrschüler berichten, dass sie ihre Prüfung direkt beim ersten Versuch 
 **Content:**
 
 ```
-**Adresse:**  
-Mühlenstraße 8a  
+**Adresse:**
+Mühlenstraße 8a
 14167 Berlin
 
-Moderne Schulungsräume  
+Moderne Schulungsräume
 Flexible Theorie- und Praxiszeiten
 ```
 
@@ -238,6 +248,7 @@ Flexible Theorie- und Praxiszeiten
 ### Modul 11: Vorteile (UspFeaturesModule)
 
 **Konfiguration:**
+
 - **Headline:** `Vorteile unserer Fahrschule`
 - **Background Color:** `White`
 
@@ -255,6 +266,7 @@ Flexible Theorie- und Praxiszeiten
 ### Modul 12: Abschluss-CTA (ValuesModule)
 
 **Konfiguration:**
+
 - **Headline:** `Jetzt in Zehlendorf starten`
 - **Lead Text:** `Ob Auto oder Motorrad – Rookie bringt dich sicher, schnell und mit viel Erfahrung zum Führerschein. Die Kombination aus moderner Ausbildung, freundlichem Team und klarer Struktur macht Rookie zu einer der beliebtesten Fahrschulen im Berliner Südwesten.`
 - **Image:** Optional (Fahrzeug oder Standort)

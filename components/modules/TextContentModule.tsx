@@ -123,12 +123,16 @@ export function TextContentModule({
       ref={ref}
       className={`py-12 md:py-20 ${bgColorMap[backgroundColor]}`}
     >
-      <div className={`container mx-auto px-4 md:px-6 ${maxWidthMap[maxWidth]}`}>
+      <div
+        className={`container mx-auto px-4 md:px-6 ${maxWidthMap[maxWidth]}`}
+      >
         {/* Headline */}
         {headline && (
           <motion.div
             initial={
-              prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }
+              prefersReducedMotion
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: 30 }
             }
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={

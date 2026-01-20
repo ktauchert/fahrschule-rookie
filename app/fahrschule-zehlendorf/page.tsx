@@ -25,7 +25,7 @@ export default async function FahrschuleZehlendorfPage() {
         tags: [`page:${SLUG}`],
         revalidate: SANITY_REVALIDATE_TIME,
       },
-    }
+    },
   );
 
   // Redirect to home if page not found (handles old Google links)
@@ -53,7 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
       next: {
         revalidate: SANITY_REVALIDATE_TIME,
       },
-    }
+    },
   );
 
   // Fallback metadata if page doesn't exist in Sanity yet

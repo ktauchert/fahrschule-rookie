@@ -282,7 +282,7 @@ export function ModuleRenderer({
 
           default:
             console.warn(
-              `Unknown module type: ${(module as BaseModule)._type}`
+              `Unknown module type: ${(module as BaseModule)._type}`,
             );
             return null;
         }
