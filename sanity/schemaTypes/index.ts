@@ -22,6 +22,7 @@ import { locationsModule } from "../schemas/locationsModule";
 import { uspFeaturesModule } from "../schemas/uspFeaturesModule";
 import { valuesModule } from "../schemas/valuesModule";
 import { contactQuickInfoModule } from "../schemas/contactQuickInfoModule";
+import { textContentModule } from "../schemas/textContentModule";
 import expressVariant from "../schemas/expressVariant";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
@@ -50,6 +51,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     uspFeaturesModule,
     valuesModule,
     contactQuickInfoModule,
+    textContentModule,
     expressVariant,
   ],
 };

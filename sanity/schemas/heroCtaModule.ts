@@ -56,6 +56,19 @@ export const heroCtaModule = defineType({
         },
       ],
     }),
+    defineField({
+      name: "textTheme",
+      title: "Text Theme",
+      type: "string",
+      description: "Choose text color based on background brightness",
+      options: {
+        list: [
+          { title: "Light (white text for dark images)", value: "light" },
+          { title: "Dark (dark text for bright images)", value: "dark" },
+        ],
+      },
+      initialValue: "light",
+    }),
   ],
   preview: {
     select: {

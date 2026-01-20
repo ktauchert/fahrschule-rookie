@@ -69,6 +69,7 @@ export const page = defineType({
         { type: "PromoBoxModule" },
         { type: "LocationsModule" },
         { type: "ContactQuickInfoModule" },
+        { type: "TextContentModule" },
       ],
     }),
   ],

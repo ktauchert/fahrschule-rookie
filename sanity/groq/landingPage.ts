@@ -22,6 +22,7 @@ export const GET_LANDING_PAGE_QUERY = `
         subheadline,
         ctaText,
         ctaLink,
+        textTheme,
         backgroundImage {
           asset->,
           alt,
@@ -129,6 +130,22 @@ export const GET_LANDING_PAGE_QUERY = `
         },
         backgroundColor,
         showOnlineBookingHighlight
+      },
+      
+      // TextContentModule fields
+      _type == "TextContentModule" => {
+        headline,
+        headlineTag,
+        content,
+        image {
+          asset->,
+          alt,
+          hotspot,
+          crop
+        },
+        imagePosition,
+        backgroundColor,
+        maxWidth
       }
     }
   }

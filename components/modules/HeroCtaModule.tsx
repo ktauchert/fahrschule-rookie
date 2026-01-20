@@ -18,6 +18,7 @@ interface HeroCtaModuleProps {
     hotspot?: unknown;
     crop?: unknown;
   };
+  textTheme?: "light" | "dark";
 }
 
 /**
@@ -32,6 +33,7 @@ export function HeroCtaModule({
   ctaText = "Jetzt starten",
   ctaLink = "#",
   backgroundImage,
+  textTheme = "light",
 }: HeroCtaModuleProps) {
   const prefersReducedMotion =
     typeof window !== "undefined" &&
@@ -40,6 +42,12 @@ export function HeroCtaModule({
   const imageUrl = backgroundImage?.asset
     ? urlFor(backgroundImage).width(1920).height(1080).quality(85).url()
     : null;
+
+  // Theme-based styling
+  const isDarkText = textTheme === "dark";
+  const headlineColor = isDarkText ? "text-rookie-dark" : "text-white";
+  const subheadlineColor = isDarkText ? "text-gray-700" : "text-gray-200";
+  const overlayClass = isDarkText ? "bg-white/20" : "bg-black/40";
 
   return (
     <section className="relative w-full min-h-[600px] md:min-h-[700px] flex items-center justify-center overflow-hidden">
@@ -54,8 +62,8 @@ export function HeroCtaModule({
             priority
             sizes="100vw"
           />
-          {/* Dark overlay for better text readability */}
-          <div className="absolute inset-0 bg-black/40" />
+          {/* Overlay for better text readability */}
+          <div className={`absolute inset-0 ${overlayClass}`} />
         </div>
       )}
 
@@ -74,14 +82,14 @@ export function HeroCtaModule({
         >
           {/* Headline */}
           {headline && (
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+            <h1 className={`text-4xl md:text-6xl lg:text-7xl font-bold ${headlineColor} mb-6 leading-tight drop-shadow-lg`}>
               {headline}
             </h1>
           )}
 
           {/* Subheadline */}
           {subheadline && (
-            <p className="text-xl md:text-2xl text-gray-200 mb-10 max-w-3xl mx-auto leading-relaxed">
+            <p className={`text-xl md:text-2xl ${subheadlineColor} mb-10 max-w-3xl mx-auto leading-relaxed drop-shadow-md`}>
               {subheadline}
             </p>
           )}

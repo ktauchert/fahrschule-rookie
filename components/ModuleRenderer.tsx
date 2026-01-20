@@ -7,6 +7,8 @@ import { ValuesModule } from "./modules/ValuesModule";
 import { PromoBoxModule } from "./modules/PromoBoxModule";
 import { LocationsModule } from "./modules/LocationsModule";
 import { ContactQuickInfoModule } from "./modules/ContactQuickInfoModule";
+import { TextContentModule } from "./modules/TextContentModule";
+import type { PortableTextBlock } from "sanity";
 
 // Module type definitions
 type BaseModule = {
@@ -143,6 +145,23 @@ type ContactQuickInfoModuleType = BaseModule & {
   showOnlineBookingHighlight?: boolean;
 };
 
+type TextContentModuleType = BaseModule & {
+  _type: "TextContentModule";
+  headline?: string;
+  headlineTag?: "h2" | "h3" | "h4";
+  content: PortableTextBlock[];
+  image?: {
+    _type: "image";
+    asset: { _ref: string; _type: string };
+    alt: string;
+    hotspot?: unknown;
+    crop?: unknown;
+  };
+  imagePosition?: "left" | "right" | "below";
+  backgroundColor?: "white" | "gray" | "blue-light";
+  maxWidth?: "narrow" | "medium" | "wide";
+};
+
 type ModuleType =
   | HeroCtaModuleType
   | LicenseTeaserModuleType
@@ -150,7 +169,8 @@ type ModuleType =
   | LocationsModuleType
   | UspFeaturesModuleType
   | ValuesModuleType
-  | ContactQuickInfoModuleType;
+  | ContactQuickInfoModuleType
+  | TextContentModuleType;
 interface ModuleRendererProps {
   modules: ModuleType[];
   licenseClasses?: Array<{
@@ -256,6 +276,9 @@ export function ModuleRenderer({
 
           case "ContactQuickInfoModule":
             return <ContactQuickInfoModule key={module._key} {...module} />;
+
+          case "TextContentModule":
+            return <TextContentModule key={module._key} {...module} />;
 
           default:
             console.warn(
