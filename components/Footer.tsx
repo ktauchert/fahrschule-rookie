@@ -23,7 +23,7 @@ interface FooterProps {
 }
 
 // Fallback, falls in Sanity keine Öffnungszeiten gepflegt sind
-const DEFAULT_OFFICE_HOURS = [{ days: "Mo - Fr", hours: "15:00 - 18:00" }];
+const DEFAULT_OFFICE_HOURS = [{ days: "Mo - Mi", hours: "15:00 - 18:00" }];
 const OFFICE_LOCATION_SLUG = "zehlendorf";
 
 /**
