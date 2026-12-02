@@ -35,7 +35,7 @@ const localBusinessSchema = {
         // Telefonische Erreichbarkeit
         hoursAvailable: {
           "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday"],
           opens: "15:00",
           closes: "18:00",
         },
@@ -70,7 +70,7 @@ const localBusinessSchema = {
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday"],
           opens: "15:00",
           closes: "18:00",
         },
