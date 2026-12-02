@@ -15,8 +15,16 @@ interface FooterProps {
       whatsapp?: string;
       email?: string;
     };
+    openingHours?: Array<{
+      days?: string;
+      hours?: string;
+    }>;
   }>;
 }
+
+// Fallback, falls in Sanity keine Öffnungszeiten gepflegt sind
+const DEFAULT_OFFICE_HOURS = [{ days: "Mo - Fr", hours: "15:00 - 18:00" }];
+const OFFICE_LOCATION_SLUG = "zehlendorf";
 
 /**
  * Footer Component
@@ -68,6 +76,17 @@ export function Footer({ locations: propLocations }: FooterProps) {
   ];
 
   const locations = propLocations || defaultLocations;
+
+  // Bürozeiten kommen aus der Location "Zehlendorf" in Sanity (Feld "Opening Hours")
+  const officeLocation =
+    propLocations?.find((l) => l.slug === OFFICE_LOCATION_SLUG) ??
+    propLocations?.find((l) => l.openingHours?.length);
+  const officeName = officeLocation?.name || "Zehlendorf";
+  const officeHours = (officeLocation?.openingHours || []).filter(
+    (entry) => entry.days || entry.hours
+  );
+  const displayedOfficeHours =
+    officeHours.length > 0 ? officeHours : DEFAULT_OFFICE_HOURS;
 
   const quickLinks = [
     { label: "Führerscheinklassen", href: "/fuehrerschein" },
@@ -211,14 +230,16 @@ export function Footer({ locations: propLocations }: FooterProps) {
           {/* Opening Hours & Contact */}
           <div className="lg:col-span-1">
             <h3 className="text-lg font-bold mb-4 text-rookie-orange">
-              Büro Zehlendorf
+              Büro {officeName}
             </h3>
             <div className="space-y-2 text-sm text-gray-400 mb-4">
               <p className="text-white font-semibold">Öffnungszeiten:</p>
-              <div className="flex justify-between">
-                <span>Mo - Fr:</span>
-                <span className="text-white">15:00 - 18:00</span>
-              </div>
+              {displayedOfficeHours.map((entry, idx) => (
+                <div key={idx} className="flex justify-between gap-4">
+                  <span>{entry.days ? `${entry.days}:` : ""}</span>
+                  <span className="text-white">{entry.hours}</span>
+                </div>
+              ))}
             </div>
             <a
               href="tel:03081560094"
