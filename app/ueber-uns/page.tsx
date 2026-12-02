@@ -301,7 +301,7 @@ export default function UeberUnsPage() {
                 </div>
                 <div className="text-rookie-blue font-bold">030 8156094</div>
                 <div className="text-xs text-gray-500 mt-2">
-                  Mo – Fr 15 – 18 Uhr
+                  Mo – Mi 15 – 18 Uhr
                 </div>
               </a>
 
