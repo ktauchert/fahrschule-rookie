@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { AnmeldeButton } from "@/components/AnmeldeButton";
+import { formatLocationList, getLocationNames } from "@/lib/locations";
 
 export const metadata: Metadata = {
   title: "Online-Anmeldung",
@@ -17,7 +18,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AnmeldungPage() {
+export default async function AnmeldungPage() {
+  const locationNames = await getLocationNames();
+  const locationText =
+    locationNames.length > 1
+      ? `zu einem unserer Standorte in ${formatLocationList(locationNames, "oder")}`
+      : `in unserem Büro in ${locationNames[0]}`;
+
   return (
     <main className="min-h-screen bg-gradient-to-b from-white to-gray-50">
       {/* Hero Section */}
@@ -437,8 +444,7 @@ export default function AnmeldungPage() {
                   </svg>
                 </summary>
                 <p className="text-gray-700 mt-4">
-                  Ja, natürlich! Komm einfach zu einem unserer Standorte in
-                  Zehlendorf, Steglitz oder Lichterfelde vorbei. Die
+                  Ja, natürlich! Komm einfach {locationText} vorbei. Die
                   Online-Anmeldung spart Dir aber Zeit und ermöglicht uns, Deine
                   Unterlagen bereits vorzubereiten – so können wir beim
                   persönlichen Termin direkt durchstarten.

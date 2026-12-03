@@ -76,65 +76,6 @@ const localBusinessSchema = {
         },
       ],
     },
-
-    // ----------------------------------------------------------------------
-    // 3. Standort: Berlin-Lichterfelde Ost
-    // ----------------------------------------------------------------------
-    {
-      "@type": "LocalBusiness",
-      name: "Fahrschule Rookie - Büro Lichterfelde Ost",
-      parentOrganization: "https://fahrschule-rookie.de/#organization",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Jungfernstieg 4a",
-        addressLocality: "Berlin-Lichterfelde Ost",
-        postalCode: "12207",
-        addressCountry: "DE",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: "52.433916", // PLATZHALTER: ECHTE KOORDINATEN HIER EINTRAGEN
-        longitude: "13.345840",
-      },
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Wednesday"],
-          opens: "15:00",
-          closes: "18:00",
-        },
-      ],
-    },
-
-    // ----------------------------------------------------------------------
-    // 4. Standort: Berlin-Kreuzberg
-    // ----------------------------------------------------------------------
-    {
-      "@type": "LocalBusiness",
-      name: "Fahrschule Rookie - Büro Kreuzberg",
-      parentOrganization: "https://fahrschule-rookie.de/#organization",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Hagelbergerstraße 52",
-        addressLocality: "Berlin-Kreuzberg",
-        postalCode: "10965",
-        addressCountry: "DE",
-      },
-      telephone: "017641760691", // WhatsApp/Mobil
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: "52.505916", // PLATZHALTER: ECHTE KOORDINATEN HIER EINTRAGEN
-        longitude: "13.395840",
-      },
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Tuesday"],
-          opens: "16:00",
-          closes: "19:00",
-        },
-      ],
-    },
   ],
 };
 
