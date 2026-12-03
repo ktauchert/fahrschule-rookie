@@ -5,6 +5,7 @@ import type { PageData } from "@/sanity/types/modules";
 import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
+import { getLocationNames } from "@/lib/locations";
 
 /**
  * SEO Landing Page: Fahrschule Berlin Zehlendorf
@@ -57,6 +58,10 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 
   // Fallback metadata if page doesn't exist in Sanity yet
+  const otherLocationNames = (await getLocationNames()).filter(
+    (name) => name !== "Zehlendorf"
+  );
+
   const title =
     pageData?.seo?.metaTitle ||
     "Fahrschule Berlin Zehlendorf – Express-Ausbildung | Rookie";
@@ -72,8 +77,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Fahrschule Berlin Zehlendorf",
       "Führerschein Zehlendorf",
       "Express-Ausbildung Zehlendorf",
-      "Fahrschule Steglitz",
-      "Fahrschule Lichterfelde",
+      ...otherLocationNames.map((name) => `Fahrschule ${name}`),
       "Autoführerschein Zehlendorf",
       "Motorradführerschein Zehlendorf",
       "Rookie Fahrschule",

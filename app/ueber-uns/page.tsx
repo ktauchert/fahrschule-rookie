@@ -1,16 +1,17 @@
 import { Metadata } from "next";
 import { AnmeldeButton } from "@/components/AnmeldeButton";
 import { generatePageMetadata } from "@/lib/seo";
+import { formatLocationList, getLocationNames } from "@/lib/locations";
 import { fetchMetadata } from "@/sanity/queries/metadata";
 import type { SiteMetadata } from "@/sanity/types/siteMetadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const globalMeta = (await fetchMetadata()) as SiteMetadata | null;
+  const locationList = formatLocationList(await getLocationNames());
 
   return generatePageMetadata(globalMeta, {
     metaTitle: "Über uns | Deine Fahrschule in Zehlendorf",
-    metaDescription:
-      "Moderne Fahrschule in Zehlendorf, Steglitz & Lichterfelde. Erfahrene Fahrlehrer, Express-Kurse & moderne Fahrzeuge. Lerne uns kennen und starte deine Führerschein-Ausbildung!",
+    metaDescription: `Moderne Fahrschule in ${locationList}. Erfahrene Fahrlehrer, Express-Kurse & moderne Fahrzeuge. Lerne uns kennen und starte deine Führerschein-Ausbildung!`,
     canonicalUrl: "https://fahrschule-rookie.de/ueber-uns",
   });
 }

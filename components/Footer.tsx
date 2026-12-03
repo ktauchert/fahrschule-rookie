@@ -41,36 +41,12 @@ export function Footer({ locations: propLocations }: FooterProps) {
       name: "Zehlendorf",
       slug: "zehlendorf",
       address: {
-        street: "Clayallee 123",
-        postal: "14195",
+        street: "Mühlenstraße 8a",
+        postal: "14167",
         city: "Berlin",
       },
       contact: {
-        phone: "030 / 123 456 78",
-      } as { phone?: string; whatsapp?: string; email?: string },
-    },
-    {
-      name: "Steglitz",
-      slug: "steglitz",
-      address: {
-        street: "Schloßstraße 45",
-        postal: "12163",
-        city: "Berlin",
-      },
-      contact: {
-        phone: "030 / 123 456 79",
-      } as { phone?: string; whatsapp?: string; email?: string },
-    },
-    {
-      name: "Lichterfelde",
-      slug: "lichterfelde",
-      address: {
-        street: "Hindenburgdamm 67",
-        postal: "12203",
-        city: "Berlin",
-      },
-      contact: {
-        phone: "030 / 123 456 80",
+        phone: "030 8156094",
       } as { phone?: string; whatsapp?: string; email?: string },
     },
   ];

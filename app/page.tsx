@@ -11,6 +11,7 @@ import type {
   LocationTeaser,
 } from "@/sanity/types/modules";
 import { Metadata } from "next";
+import { formatLocationList, getLocationNames } from "@/lib/locations";
 
 /**
  * Homepage Component
@@ -20,6 +21,7 @@ import { Metadata } from "next";
  */
 
 export async function generateMetadata(): Promise<Metadata> {
+  const locationList = formatLocationList(await getLocationNames());
   try {
     const homePageData = await sanityClient.fetch<PageData>(
       GET_HOME_PAGE_QUERY,
@@ -38,19 +40,20 @@ export async function generateMetadata(): Promise<Metadata> {
         "Fahrschule Rookie - Dein Führerschein in Berlin",
       description:
         homePageData?.seo?.metaDescription ||
-        "Moderne Fahrschule in Berlin Zehlendorf, Steglitz & Lichterfelde. Express-Kurse, moderne Fahrzeuge und persönliche Betreuung.",
+        `Moderne Fahrschule in Berlin ${locationList}. Express-Kurse, moderne Fahrzeuge und persönliche Betreuung.`,
     };
   } catch (error) {
     console.error("Error fetching homepage metadata:", error);
     return {
       title: "Fahrschule Rookie - Dein Führerschein in Berlin",
       description:
-        "Moderne Fahrschule in Berlin Zehlendorf, Steglitz & Lichterfelde. Express-Kurse, moderne Fahrzeuge und persönliche Betreuung.",
+        `Moderne Fahrschule in Berlin ${locationList}. Express-Kurse, moderne Fahrzeuge und persönliche Betreuung.`,
     };
   }
 }
 
 export default async function Home() {
+  const locationList = formatLocationList(await getLocationNames());
   let homePageData: PageData | null = null;
   let licenseClasses: LicenseClass[] = [];
   let locations: LocationTeaser[] = [];
@@ -109,7 +112,7 @@ export default async function Home() {
         <HeroCtaModule
           _key="hero-fallback"
           headline="Dein Führerschein in Rekordzeit!"
-          subheadline="Express-Ausbildung in Berlin Zehlendorf, Steglitz & Lichterfelde. Modern, schnell und mit E-Autos."
+          subheadline={`Express-Ausbildung in Berlin ${locationList}. Modern, schnell und mit E-Autos.`}
           ctaText="Zur Express-Ausbildung"
           ctaLink="/express-ausbildung"
         />

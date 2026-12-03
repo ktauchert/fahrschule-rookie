@@ -11,6 +11,7 @@ import { CookieBanner } from "@/components/CookieBanner";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { sanityClient } from "@/sanity/lib/client";
 import { GET_ALL_LOCATIONS_QUERY } from "@/sanity/groq/locations";
+import { formatLocationList, getLocationNames } from "@/lib/locations";
 import { GET_COOKIE_CONSENT_QUERY } from "@/sanity/groq/cookieConsent";
 import { SANITY_REVALIDATE_TIME } from "@/sanity/lib/config";
 
@@ -57,12 +58,13 @@ export async function generateMetadata(): Promise<Metadata> {
     { next: { tags: ["site-metadata"], revalidate: SANITY_REVALIDATE_TIME } }
   )) as SiteMetadata;
 
+  const locationList = formatLocationList(await getLocationNames());
   const title =
     metadata?.title ||
-    "Fahrschule Rookie Berlin | Express Führerschein in Zehlendorf & Steglitz";
+    `Fahrschule Rookie Berlin | Express Führerschein in ${locationList}`;
   const description =
     metadata?.description ||
-    "Dein Führerschein in 3 Wochen! Express-Ausbildung & Ferienfahrschule in Berlin Zehlendorf, Lichterfelde & Steglitz. Jetzt anmelden!";
+    `Dein Führerschein in 3 Wochen! Express-Ausbildung & Ferienfahrschule in Berlin ${locationList}. Jetzt anmelden!`;
   const siteName = metadata?.siteName || "Fahrschule Rookie";
   const canonicalUrl =
     metadata?.canonicalUrl || "https://www.fahrschule-rookie.de";
