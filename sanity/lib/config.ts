@@ -3,10 +3,11 @@
  * Centralizes revalidation settings based on environment
  */
 
-// Revalidation time in seconds
-// Current: 10 seconds for active development/content updates
-// Later: Increase to 600 (10 min) → 3600 (60 min) for production
-export const SANITY_REVALIDATE_TIME = 900;
+// Revalidation time in seconds: wie oft Inhalte aus Sanity neu geladen werden.
+// 3600 = 60 Minuten (weniger Server-Last auf Vercel).
+// Änderungen in Sanity sind damit spätestens nach ca. 1 Stunde live,
+// sofort nach einem neuen Deploy.
+export const SANITY_REVALIDATE_TIME = 3600;
 
 /**
  * Default fetch options for Sanity queries
